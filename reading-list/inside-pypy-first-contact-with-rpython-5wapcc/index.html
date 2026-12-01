@@ -1,0 +1,376 @@
+<!DOCTYPE html><html lang="zh-CN" data-astro-cid-ju4pidww> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="generator" content="Astro v7.4.13"><!-- Core SEO --><meta name="description" content="I get restless now and then and I want to implement a programming language.
+Then after mustering the resolve, I stew, for there is no good implementation
+language.1 What am I to do, build my own progr"><meta name="keywords"><meta name="author" content="Yuyi"><meta name="robots" content="index, follow"><meta name="googlebot" content="index, follow"><!-- Canonical URL --><link rel="canonical" href="https://blog.yuyins.com/reading-list/inside-pypy-first-contact-with-rpython-5wapcc/"><!-- Content Security Policy --><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' fonts.googleapis.com; script-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self'; font-src 'self' data: fonts.gstatic.com;"><!-- Theme & Mobile --><meta name="theme-color" content="#f5f0e8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="雅俗共赏"><!-- Language & Regional --><meta http-equiv="Content-Language" content="zh-CN"><link rel="alternate" hreflang="zh-CN" href="https://blog.yuyins.com/reading-list/inside-pypy-first-contact-with-rpython-5wapcc/"><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://blog.yuyins.com/reading-list/inside-pypy-first-contact-with-rpython-5wapcc/"><meta property="og:title" content="Inside PyPy: first contact with RPython"><meta property="og:description" content="I get restless now and then and I want to implement a programming language.
+Then after mustering the resolve, I stew, for there is no good implementation
+language.1 What am I to do, build my own progr"><meta property="og:image" content="https://blog.yuyins.com/og-image.png"><meta property="og:image:alt" content="I get restless now and then and I want to implement a programming language.
+Then after mustering the resolve, I stew, for there is no good implementation
+language.1 What am I to do, build my own progr"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="雅俗共赏"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://blog.yuyins.com/reading-list/inside-pypy-first-contact-with-rpython-5wapcc/"><meta property="twitter:title" content="Inside PyPy: first contact with RPython"><meta property="twitter:description" content="I get restless now and then and I want to implement a programming language.
+Then after mustering the resolve, I stew, for there is no good implementation
+language.1 What am I to do, build my own progr"><meta property="twitter:image" content="https://blog.yuyins.com/og-image.png"><title>Inside PyPy: first contact with RPython</title><!-- JSON-LD Structured Data --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"雅俗共赏","description":"记录技术、阅读与开源更新的中文博客。","url":"https://blog.yuyins.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://blog.yuyins.com/"},{"@type":"ListItem","position":2,"name":"订阅读物","item":"https://blog.yuyins.com/reading-list"},{"@type":"ListItem","position":3,"name":"Inside PyPy: first contact with RPython","item":"https://blog.yuyins.com/reading-list/inside-pypy-first-contact-with-rpython-5wapcc/"}]}]}</script><!-- 初始化配色方案 --><script>
+			document.documentElement.setAttribute('data-color', 'stone-amber');
+		</script><style>.chip{background:var(--muted);color:var(--foreground);white-space:nowrap;border:1px solid #0000;border-radius:9999px;align-items:center;gap:.45rem;font-weight:500;line-height:1.4;text-decoration:none;display:inline-flex}.chip:after{content:none!important}.chip--sm{padding:.25rem .625rem;font-size:.8125rem}.chip--md{padding:.375rem .875rem;font-size:.875rem}.chip--interactive{cursor:pointer;transition:background-color .2s,color .2s,opacity .2s}@media (hover:hover){.chip--interactive:not(.chip--active):not(.active):hover{background-color:color-mix(in srgb, var(--accent) 10%, var(--background-subtle,var(--background)));color:color-mix(in srgb, var(--accent-hover) 68%, var(--foreground))}}.chip--active,.chip.active{background-color:color-mix(in srgb, var(--accent) 18%, var(--background-subtle,var(--background)));color:color-mix(in srgb, var(--accent-hover) 82%, var(--foreground));box-shadow:none;border-color:#0000;font-weight:600}.chip--dashed{border-style:dashed;border-color:color-mix(in srgb, var(--accent) 22%, var(--border));background:color-mix(in srgb, var(--background) 70%, var(--muted))}.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style><link rel="stylesheet" href="/_astro/Layout.Bb3WrTDv.css"><style>.article-content{max-width:none}.article-content:lang(en){letter-spacing:0}.article-content:lang(en) pre{letter-spacing:var(--ls-body)}.article-content code:not(pre *){background:color-mix(in srgb, var(--muted) 30%, transparent);color:var(--foreground);border:0;border-radius:.2em;padding:.05em .3em;font-size:.875em;display:inline}.article-content p{margin-bottom:1.25rem}.article-content ul,.article-content ol{margin-bottom:1.25rem;padding-left:1.5rem}.article-content li{margin-bottom:.5rem}.article-content table{max-width:100%;display:block;overflow-x:auto}.blog-post{width:100%;min-width:0;max-width:42rem;margin:0 auto}.back-link{color:var(--muted-foreground);font-size:.8125rem;text-decoration:none;transition:color .2s}.back-link:hover{color:var(--accent-hover)}.blog-post-container[data-astro-cid-veycvx62]{width:100%;margin:0 auto;padding:2rem 0;animation:.3s ease-out fadeIn}.article-header[data-astro-cid-veycvx62]{border-bottom:1px solid var(--border);margin-bottom:2rem;padding-bottom:1rem}.article-header[data-astro-cid-veycvx62] h1[data-astro-cid-veycvx62]{color:var(--foreground);word-break:break-word;margin-bottom:1rem;font-size:2rem;font-weight:700;line-height:1.3}.reading-meta[data-astro-cid-veycvx62]{color:var(--muted-foreground);align-items:center;gap:.5rem;font-size:.875rem;display:flex}.separator[data-astro-cid-veycvx62]{color:var(--border)}.article-content[data-astro-cid-veycvx62]{color:var(--foreground);margin-bottom:3rem;font-size:1.0625rem;line-height:1.8}.article-content[data-astro-cid-veycvx62] h2{margin-top:2rem;margin-bottom:1rem;font-size:1.5rem;font-weight:600}.article-content[data-astro-cid-veycvx62] h3{margin-top:1.5rem;margin-bottom:.75rem;font-size:1.25rem;font-weight:600}.article-content[data-astro-cid-veycvx62] a{color:var(--accent-hover);text-underline-offset:2px;text-decoration:underline}.article-content[data-astro-cid-veycvx62] img{border-radius:.5rem;max-width:100%;height:auto;margin:1.5rem 0}.article-content[data-astro-cid-veycvx62] blockquote{border-left:4px solid var(--border);margin:1.5rem 0;padding-left:1rem}.article-content[data-astro-cid-veycvx62] pre{background:var(--muted);border-radius:.5rem;margin:1.5rem 0;padding:1rem;overflow-x:auto}.article-footer[data-astro-cid-veycvx62]{border-top:1px solid var(--border);flex-direction:column;align-items:center;gap:1.5rem;padding-top:2rem;display:flex}.action-row[data-astro-cid-veycvx62]{justify-content:center;display:flex}.read-original-btn[data-astro-cid-veycvx62]{background-color:var(--foreground);color:var(--background);border-radius:.5rem;align-items:center;gap:.5rem;padding:.75rem 1.5rem;font-weight:500;text-decoration:none;transition:opacity .2s;display:inline-flex}.read-original-btn[data-astro-cid-veycvx62]:hover{opacity:.9}.back-to-list[data-astro-cid-veycvx62]{text-align:center}.back-link--top[data-astro-cid-veycvx62]{margin-bottom:1rem;display:inline-block}
+</style></head> <body data-astro-cid-ju4pidww> <a id="skip-to-content" href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent focus:text-background" data-astro-cid-ju4pidww>Skip to content</a> <header class="header" data-astro-cid-nen7h5rs> <nav class="header-nav" aria-label="Main navigation" data-astro-cid-nen7h5rs> <a href="/" class="header-logo" data-astro-cid-nen7h5rs> 雅俗共赏 </a> <div class="header-links" data-astro-cid-nen7h5rs> <ul class="nav-list" data-astro-cid-nen7h5rs> <li data-astro-cid-nen7h5rs> <a href="/" class="nav-link" data-astro-prefetch="true" data-astro-cid-nen7h5rs> 文章 </a> </li><li data-astro-cid-nen7h5rs> <a href="/category" class="nav-link" data-astro-prefetch="true" data-astro-cid-nen7h5rs> 分类 </a> </li><li data-astro-cid-nen7h5rs> <a href="/reading-list" class="nav-link nav-link--active" aria-current="page" data-astro-prefetch="true" data-astro-cid-nen7h5rs> 订阅 </a> </li><li data-astro-cid-nen7h5rs> <a href="/podcasts" class="nav-link" data-astro-prefetch="true" data-astro-cid-nen7h5rs> 播客 </a> </li><li data-astro-cid-nen7h5rs> <a href="/about" class="nav-link" data-astro-prefetch="true" data-astro-cid-nen7h5rs> 关于 </a> </li> </ul> <div class="header-actions" data-astro-cid-nen7h5rs> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><script>window._$HY||(e=>{let t=e=>e&&e.hasAttribute&&(e.hasAttribute("data-hk")?e:t(e.host&&e.host.nodeType?e.host:e.parentNode));["click", "input"].forEach((o=>document.addEventListener(o,(o=>{if(!e.events)return;let s=t(o.composedPath&&o.composedPath()[0]||o.target);s&&!e.completed.has(s)&&e.events.push([s,o])}))))})(_$HY={events:[],completed:new WeakSet,r:{},fe(){}});</script><!--xs--><astro-island uid="1Jya11" data-solid-render-id="s0" component-url="/_astro/SearchDialog.DhHTGoy4.js" component-export="default" renderer-url="/_astro/client.gb25vClo.js" props="{&quot;recommendations&quot;:[1,[[0,{&quot;slug&quot;:[0,&quot;releases/2026-11-30&quot;],&quot;title&quot;:[0,&quot;GitHub Releases 日报 - 2026-11-30&quot;],&quot;category&quot;:[0,&quot;开源追踪&quot;]}],[0,{&quot;slug&quot;:[0,&quot;releases/2026-11-29&quot;],&quot;title&quot;:[0,&quot;GitHub Releases 日报 - 2026-11-29&quot;],&quot;category&quot;:[0,&quot;开源追踪&quot;]}],[0,{&quot;slug&quot;:[0,&quot;ide-updates/2026-11-29&quot;],&quot;title&quot;:[0,&quot;IDE / SDK 更新 - 2026-11-29&quot;],&quot;category&quot;:[0,&quot;IDE 更新&quot;]}],[0,{&quot;slug&quot;:[0,&quot;releases/2026-11-28&quot;],&quot;title&quot;:[0,&quot;GitHub Releases 日报 - 2026-11-28&quot;],&quot;category&quot;:[0,&quot;开源追踪&quot;]}],[0,{&quot;slug&quot;:[0,&quot;ide-updates/2026-11-28&quot;],&quot;title&quot;:[0,&quot;IDE / SDK 更新 - 2026-11-28&quot;],&quot;category&quot;:[0,&quot;IDE 更新&quot;]}],[0,{&quot;slug&quot;:[0,&quot;releases/2026-11-27&quot;],&quot;title&quot;:[0,&quot;GitHub Releases 日报 - 2026-11-27&quot;],&quot;category&quot;:[0,&quot;开源追踪&quot;]}]]],&quot;data-astro-cid-ac66eqjo&quot;:[0,true]}" ssr client="load" opts="{&quot;name&quot;:&quot;SearchDialog&quot;,&quot;value&quot;:true}" await-children><button data-hk="s00000" class="search-toggle" type="button" aria-label="打开搜索" title="搜索 (⌘K)"><svg class="search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"></circle><path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button><dialog data-hk="s00001" class="search-dialog" aria-label="站内搜索"><div class="search-dialog-card"><div class="search-input-row"><svg class="search-bar-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><div id="pagefind-ui" class="search-pagefind-slot"></div><div class="search-controls"><kbd class="search-kbd">ESC</kbd><button class="search-dialog-close" type="button" aria-label="关闭搜索"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></div><!--$--><div data-hk="s000020" id="search-suggestions" class="search-suggestions"><p class="search-suggestions-title">推荐阅读</p><ul class="search-suggestions-list"><li data-hk="s0000210"><a class="search-suggestion-item" href="/blog/releases/2026-11-30"><span class="search-suggestion-title">GitHub Releases 日报 - 2026-11-30</span><span class="search-suggestion-meta">开源追踪</span></a></li><li data-hk="s0000211"><a class="search-suggestion-item" href="/blog/releases/2026-11-29"><span class="search-suggestion-title">GitHub Releases 日报 - 2026-11-29</span><span class="search-suggestion-meta">开源追踪</span></a></li><li data-hk="s0000212"><a class="search-suggestion-item" href="/blog/ide-updates/2026-11-29"><span class="search-suggestion-title">IDE / SDK 更新 - 2026-11-29</span><span class="search-suggestion-meta">IDE 更新</span></a></li><li data-hk="s0000213"><a class="search-suggestion-item" href="/blog/releases/2026-11-28"><span class="search-suggestion-title">GitHub Releases 日报 - 2026-11-28</span><span class="search-suggestion-meta">开源追踪</span></a></li><li data-hk="s0000214"><a class="search-suggestion-item" href="/blog/ide-updates/2026-11-28"><span class="search-suggestion-title">IDE / SDK 更新 - 2026-11-28</span><span class="search-suggestion-meta">IDE 更新</span></a></li><li data-hk="s0000215"><a class="search-suggestion-item" href="/blog/releases/2026-11-27"><span class="search-suggestion-title">GitHub Releases 日报 - 2026-11-27</span><span class="search-suggestion-meta">开源追踪</span></a></li></ul></div><!--/--></div></dialog><!--astro:end--></astro-island> <link href="/pagefind/pagefind-ui.css" rel="stylesheet"> </div> </div> </nav> </header> <main id="main-content" class="main-content main-content--wide" data-astro-cid-ju4pidww>  <div class="blog-post-container" data-astro-cid-veycvx62> <article class="blog-post" data-pagefind-body data-astro-cid-veycvx62> <a href="/reading-list" class="back-link back-link--top" data-astro-prefetch data-astro-cid-veycvx62>← 返回订阅列表</a> <header class="article-header" data-astro-cid-veycvx62> <h1 data-astro-cid-veycvx62>Inside PyPy: first contact with RPython</h1> <div class="reading-meta" data-astro-cid-veycvx62> <a href="https://bernsteinbear.com/" target="_blank" rel="noopener noreferrer" data-astro-cid-veycvx62="true" class="chip chip--sm chip--interactive source-tag"> bernsteinbear.com </a> <span class="separator" data-astro-cid-veycvx62>·</span> <time data-astro-cid-veycvx62>2026年11月19日</time> </div> </header> <!-- 使用清洗后的安全 HTML 内容 --> <div class="article-content app-prose" lang="zh-CN" data-astro-cid-veycvx62><p>I get restless now and then and I want to implement a programming language.
+Then after mustering the resolve, I stew, for there is no good implementation
+language.<sup><a rel="noopener noreferrer" href="https://bernsteinbear.com/blog/inside-pypy-first-contact-with-rpython/?utm_source=rss#fn:come-at-me" target="_blank">1</a></sup> What am I to do, build my own programming language so
+that I can then use it to implement the first language? So I go back to
+modifying an existing implementation instead.</p>
+
+<p>There do exist established general-purpose tools for building fast programming
+language implementations:</p>
+
+<ul>
+  <li>RPython, which has PyPy (Python) as its primary success story but also can
+claim Topaz (Ruby) and a couple of other smaller ones</li>
+  <li>Truffle, which is the foundation of TruffleRuby, GraalPython, GraalJS, and
+even Sulong (LLVM)</li>
+</ul>
+
+<p>And more nascent ones such as <a href="https://github.com/luajit-remake/luajit-remake" target="_blank" rel="noopener noreferrer">Deegen</a>, which was used to reimplement Lua.</p>
+
+<p>They each take different approaches:</p>
+
+<ul>
+  <li>Deegen requires you to write your bytecode interpreter and type system in a
+C++ DSL. From this it generates an interpreter, a baseline JIT compiler, and,
+hopefully eventually, an optimizing JIT compiler.</li>
+  <li>Truffle requires you to write an AST or (newly) bytecode interpreter in an
+Annotation-based Java DSL. From this it specializes guest language code
+before emitting Graal IR, which uses aggressive partial evaluation to
+generate optimized code.</li>
+  <li>RPython requires you to write an interpreter in a restricted dialect of
+Python 2 that acts more like Java or Go than Python. The RPython compiler will then
+analyze your code, translate your “Python” program into C code bundled with
+RPython IR, and then “tier up” from the C code to JITed code at run-time. In
+order to go from “random RPython program” to “JIT compiler”, you need to
+participate in its <em>meta-tracing</em>, which requires annotating where your
+interpreter loop loops.</li>
+</ul>
+
+<p>While none of these <em>spark joy</em>, they do each have benefits, including
+accomplishing the primary goal of offloading a lot of the language runtime
+choices and nasty details.</p>
+
+<p>In this post we will take a first look at RPython because it is the kind of
+VM implementor’s programming language that I keep thinking about. More on that
+later.</p>
+
+<p>Before we continue, please heed this warning: RPython is an implementation
+detail of PyPy. It has not had the years of polish that the rest of the system
+has had. Please do not badger maintainers.</p>
+
+<h2>A little Python</h2>
+
+<p>We’re going to build a little program in RPython. I am mostly following along
+with <a href="https://rpython.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">the docs</a>, specifically
+<a href="https://rpython.readthedocs.io/en/latest/getting-started.html" target="_blank" rel="noopener noreferrer">Getting Started with
+RPython</a>.</p>
+
+<div><div><pre><code><span># double.py
+</span><span>def</span> <span>double</span><span>(</span><span>x</span><span>):</span>
+    <span>return</span> <span>x</span> <span>+</span> <span>x</span>
+
+<span>def</span> <span>entry_point</span><span>(</span><span>argv</span><span>):</span>
+    <span>print</span> <span>double</span><span>(</span><span>3</span><span>)</span>
+    <span>return</span> <span>0</span>
+
+<span>if</span> <span>__name__</span> <span>==</span> <span>"__main__"</span><span>:</span>
+    <span>import</span> <span>sys</span>
+    <span>sys</span><span>.</span><span>exit</span><span>(</span><span>entry_point</span><span>(</span><span>sys</span><span>.</span><span>argv</span><span>))</span>
+</code></pre></div></div>
+
+<p>There’s a little more ceremony than you might be used to and that’s because
+we’re going to run this file in two modes: normal Python 2 interpreter and
+compiled to C. This is the weirdness of RPython.</p>
+
+<p>Run it:</p>
+
+<div><div><pre><code>$ python2 double.py
+</code></pre></div></div>
+
+<p>If you don’t have <code>python2</code> installed, you can install PyPy, which helpfully
+still implements Python 2.</p>
+
+<p>If this all went fine, you will see it print <code>6</code>.</p>
+
+<p>None of this is RPython <em>yet</em>. For that, we need a hint more ceremony.</p>
+
+<h2>First contact</h2>
+
+<p>This is when we clone the PyPy project, in which we will find RPython.</p>
+
+<div><div><pre><code>$ git clone --depth=1 https://github.com/pypy/pypy
+</code></pre></div></div>
+
+<p>Now edit the Python program. Below the <code>entry_point</code> definition, add the
+following function:</p>
+
+<div><div><pre><code><span>def</span> <span>target</span><span>(</span><span>*</span><span>args</span><span>):</span>
+    <span>return</span> <span>entry_point</span>
+</code></pre></div></div>
+
+<p>This <code>target</code> function looks unused, but it is actually a hint to RPython: this
+is where the compiler should start translating.</p>
+
+<p>Let us now compile this program. Either inside the PyPy directory or with
+<code>PYTHONPATH=/path/to/pypy</code>, run:</p>
+
+<div><div><pre><code>$ python2 /path/to/pypy/rpython/bin/rpython double.py
+</code></pre></div></div>
+
+<p>If all goes well, you will see a whole mess of output, including a partially
+rendered Mandelbrot fractal. Finally, you will see something like:</p>
+
+<div><div><pre><code>...
+[Timer] Timings:
+[Timer] loading target                 ---  0.0 s
+[Timer] annotate                       ---  0.5 s
+[Timer] rtype_lltype                   ---  0.5 s
+[Timer] backendopt_lltype              ---  0.3 s
+[Timer] stackcheckinsertion_lltype     ---  0.0 s
+[Timer] database_c                     --- 10.6 s
+[Timer] source_c                       ---  1.2 s
+[Timer] compile_c                      ---  1.5 s
+[Timer] =========================================
+[Timer] Total:                         --- 18.0 s
+$
+</code></pre></div></div>
+
+<p>This is the RPython compilation process. In it, RPython is analyzing types,
+removing memory allocations, monomorphizing functions, and generating C code.
+Then it hands this C code off to a C compiler to compile.</p>
+
+<p>You should have in your current directory an executable named <code>double-c</code>, which
+you can run like <code>./double-c</code>. It should also print <code>6</code>.</p>
+
+<p>So far, this is not so different from Python. But let’s try something Pythonic.
+Let’s see what happens when we also use <code>+</code> to mean string concatenation.</p>
+
+<div><div><pre><code><span>def</span> <span>double</span><span>(</span><span>x</span><span>):</span>
+    <span>return</span> <span>x</span> <span>+</span> <span>x</span>
+
+<span>def</span> <span>entry_point</span><span>(</span><span>argv</span><span>):</span>
+    <span>print</span> <span>double</span><span>(</span><span>"a"</span><span>)</span>
+    <span>print</span> <span>double</span><span>(</span><span>3</span><span>)</span>
+    <span>return</span> <span>0</span>
+
+<span>def</span> <span>target</span><span>(</span><span>*</span><span>args</span><span>):</span>
+    <span>return</span> <span>entry_point</span>
+
+<span>if</span> <span>__name__</span> <span>==</span> <span>"__main__"</span><span>:</span>
+    <span>import</span> <span>sys</span>
+    <span>sys</span><span>.</span><span>exit</span><span>(</span><span>entry_point</span><span>(</span><span>sys</span><span>.</span><span>argv</span><span>))</span>
+</code></pre></div></div>
+
+<p>Under normal Python 2, this will work just fine, printing <code>aa</code> and then <code>6</code>.
+Under RPython, though, you get this inscrutable error (again, rough edges):</p>
+
+<div><div><pre><code>[translation:ERROR] UnionError:
+
+Offending annotations:
+  SomeChar(const='a', no_nul=True)
+  SomeInteger(const=3, knowntype=int, nonneg=True, unsigned=False)
+
+
+Occurred processing the following simple_call:
+  function double &lt;double.py, line 1&gt; returning
+
+    v2 = simple_call((function double), (3))
+
+In &lt;FunctionGraph of (double:4)entry_point at 0x59c0ad837b40&gt;:
+Happened at file double.py line 6
+
+        print double("a")
+==&gt;     print double(3)
+
+Known variable annotations:
+
+Processing block:
+ block@6[argv_0] is a &lt;class 'rpython.flowspace.flowcontext.SpamBlock'&gt;
+ in (double:4)entry_point
+ containing the following operations:
+       v3 = simple_call((function double), ('a'))
+       v4 = str(v3)
+       v5 = simple_call((function rpython_print_item), v4)
+       v6 = simple_call((function rpython_print_newline))
+       v2 = simple_call((function double), (3))
+       v7 = str(v2)
+       v8 = simple_call((function rpython_print_item), v7)
+       v9 = simple_call((function rpython_print_newline))
+</code></pre></div></div>
+
+<p>and are unceremoniously dropped into the debugger, Pdb (hit Ctrl-D or type
+<code>exit</code>).</p>
+
+<p>From this message you are meant to intuit that RPython did not enjoy that two
+different types flowed into the <code>double</code> function. It helpfully tells you that
+there was a <code>UnionError</code> when trying to reconcile the <code>SomeChar</code> and
+<code>SomeInteger</code> types that flowed into the function’s first parameter. It then
+gives you a pointer to the offending line and an IR dump.</p>
+
+<p>This happens because RPython requires function parameters to be monomorphic.
+Though the variables are syntactically untyped, RPython computes a type
+analysis to discover what type each variable should be. When <code>"a"</code> and <code>3</code> both
+flow into <code>x</code>, boom, complaint.<sup><a rel="noopener noreferrer" href="https://bernsteinbear.com/blog/inside-pypy-first-contact-with-rpython/?utm_source=rss#fn:variables" target="_blank">2</a></sup></p>
+
+<p>To get around this, we do what all good C++ programmers do and we templatize
+the function. The RPython spelling of this is, as with many other features, a
+function annotation:</p>
+
+<div><div><pre><code><span>from</span> <span>rpython.rlib.objectmodel</span> <span>import</span> <span>specialize</span>
+
+<span>@</span><span>specialize</span><span>.</span><span>argtype</span><span>(</span><span>0</span><span>)</span>
+<span>def</span> <span>double</span><span>(</span><span>x</span><span>):</span>
+    <span>return</span> <span>x</span> <span>+</span> <span>x</span>
+
+<span># ...
+</span></code></pre></div></div>
+
+<p>You will find now that RPython happily compiles the program. This works because
+it makes a new copy of <code>double</code> for every input type of the first (<code>0</code>)
+argument.</p>
+
+<p>“Hey wait a minute,”, you might ask, “doesn’t this mean it stops being a valid
+Python 2 program?”</p>
+
+<p>Great question. No.</p>
+
+<p>You can still run the program as long as you provide the location of the
+RPython libraries via <code>PYTHONPATH</code> (as before):</p>
+
+<div><div><pre><code>$ PYTHONPATH=/path/to/pypy pypy double.py
+aa
+6
+$
+</code></pre></div></div>
+
+<p>This runs ~instantly, which is a big relief. Developing an interpreter project
+with a 30 second or more turnaround time for each compile would be really
+frustrating.</p>
+
+<p>This has been a taste of RPython, both great and somewhat frustrating. I
+intentionally made it about RPython <em>as a programming language</em> rather than
+being so focused on RPython <em>as a programming language implementation tool</em>
+because I want some of its features to exist in a general purpose programming
+language… that then also might be used to implement other programming
+languages.</p>
+
+<p>I bring it up because I want to rehash the stuff that I occasionally grumble
+about in the vicinity of PLDI but for some reason have not written about
+online. Perhaps writing about it will encourage people.</p>
+
+<h2>A new (meta-)programming toolkit</h2>
+
+<p>I think there is a lot of good stuff in RPython:</p>
+
+<ul>
+  <li>Compile to native AOT with additional JIT. Seems like this provides good
+start-up performance with (optional!) tier-up as the runtime system observes
+the system’s behavior.</li>
+  <li>Automatic memory optimization. There is no good way to syntactically express
+how an object should be allocated—Python is, after all, a very high-level
+language—so Python programs are profligate allocators of memory. RPython
+programs <em>would be</em> the same except that the AOT compiler does a
+whole-program analysis to try and remove these allocations. The JIT does too,
+but via a different mechanism.</li>
+  <li>The JIT is provided to you. You don’t have to think about program analysis;
+the PyPy authors think about it for you.</li>
+  <li>It is possible to do manual memory layout via <code>lltype</code> so that you can write
+better data structures than Python would otherwise let you express.</li>
+  <li>It provides a garbage collector for you. Furthermore, it handles all the
+stack scanning stuff and “oop maps” so you don’t have to build
+handles/<code>GC_PROTECT</code>/… yourself.</li>
+</ul>
+
+<p>I wish some stuff were different, or at least modifiable:</p>
+
+<ul>
+  <li>RPython does its partial evaluation and automatic JIT creation via
+<em>meta-tracing</em>. It is one of the last surviving tracing JIT compilers
+(alongside LuaJIT and, kind of, HHVM). For a lot of programs, method-based
+compilers seem to have produced better, or at least more predictable,
+results. I kind of want to see what a meta-method-JIT would look like.</li>
+  <li>The user experience leaves something to be desired. I want better error
+messages, faster compiles, and less output. I want thorough docs.</li>
+  <li>I want better performance feedback. This is in line with the rest of my
+ramblings about mechanical sympathy: the runtime should tell you what is
+wrong. I (or CF) shouldn’t have to stare at IR in traces and go “hmmmmm…”</li>
+  <li>It requires writing a lot of your tooling anew. Even if I had, for example, a
+JavaScript parser written in Python, it likely wouldn’t be in Python 2 and it
+likely would not work well with RPython’s special rules. Runtimes such as
+JRuby get around this by compiling parsers (Prism) to WebAssembly and then
+bundling a WebAssembly interpreter written in Java.</li>
+  <li>Along these lines, I would like more help with lexing and parsing, for which
+I have so little patience.</li>
+  <li>I think it would be neat if it had a way to pause and save an “image” of the
+heap. After all, RPython is in control of all the memory and the code.</li>
+  <li>It would be neat if, in addition to a JIT, it also helped you build an AOT
+compiler for your guest language.</li>
+  <li>What if your language is statically typed? Should the toolkit provide
+functionality for type checking? Type inference?</li>
+  <li>Some solution for C code. You can call it and stuff just fine but there’s no
+Sulong equivalent so it’s a totally opaque barrier to optimization. Don’t
+write your runtime helpers in C, sure, but at some point you have to interact
+with outside code.</li>
+</ul>
+
+<p>I will probably add more to this list as I continue to remember some years of
+these conversations.</p>
+
+<p>Wouldn’t this be great?</p>
+
+<h2>Now what?</h2>
+
+<p>I don’t really have the time, energy, or expertise to build such a thing. There
+are so many design decisions along the way. It would probably accidentally grow
+to be huge and ossify along the way, and what a bummer that would be.</p>
+
+<p>If you have any pointers to existing projects or a way to implement such a
+thing in a really lightweight form (read: sub 10k lines, portable ideas), I
+would be very interested.</p>
+
+<p>Here are some pointers to other projects in the neighborhood:</p>
+
+<ul>
+  <li>Weval, which turns an interpreter into a baseline AOT compiler. Its current
+implementation requires the interpreter to be compilable to Wasm and then its
+heap snapshottable with Wizer. One can imagine this technique being used
+instead to implement a JIT instead of an AOT, thereby also sidestepping the
+snapshot requirement. One might also imagine this applying to another IR than
+WebAssembly. Say, LLVM…</li>
+  <li>Yk, which is another tracing framework that you can add to an existing
+interpreter. It traces and optimizes LLVM IR.</li>
+  <li>semPy, which is an executable semantics for Python.</li>
+  <li>Zig and other languages such as the more nascent k1 have the ability to run
+and generate code at build-time. Perhaps someone could implement a VM toolkit
+in one of these languages. I think a lot of the effort would still go toward
+something like GC handles if you want a moving GC.</li>
+  <li>Virgil</li>
+  <li>Mojo</li>
+</ul>
+
+<h2>Thank you</h2>
+
+<p>Thanks for CF Bolz-Tereick first for allowing me to talk their ear off about
+this for years and second for reviewing this post.</p>
+<div>
+  <ol>
+    <li>
+      <p>I don’t want to implement atop Racket. C++ and C give me endless
+nightmares and are completely DIY. Yes, yes, I have built large VMs on C++
+and C before. One time I posted so hard about the frustration that my tech
+lead unfollowed me on Twitter. I don’t really want to try to think about GC
+in Rust. <a href="https://bernsteinbear.com/blog/inside-pypy-first-contact-with-rpython/?utm_source=rss#fnref:come-at-me" target="_blank" rel="noopener noreferrer">↩</a></p>
+    </li>
+    <li>
+      <p>I initially thought any variable had to be monomorphic but I
+could not get an error from programs such as <code>x = "a"; x = 3</code>. <a href="https://bernsteinbear.com/blog/inside-pypy-first-contact-with-rpython/?utm_source=rss#fnref:variables" target="_blank" rel="noopener noreferrer">↩</a></p>
+    </li>
+  </ol>
+</div></div> <footer class="article-footer" data-astro-cid-veycvx62> <div class="action-row" data-astro-cid-veycvx62> <a href="https://bernsteinbear.com/blog/inside-pypy-first-contact-with-rpython/?utm_source=rss" target="_blank" rel="noopener noreferrer" class="read-original-btn" data-astro-cid-veycvx62>
+阅读原文
+</a> </div> <div class="back-to-list" data-astro-cid-veycvx62> <a href="/reading-list" class="back-link" data-astro-prefetch data-astro-cid-veycvx62>← 返回订阅列表</a> </div> </footer> </article> </div>  </main> <footer class="site-footer" aria-label="Site footer" data-astro-cid-jo6i4kqk> <div class="footer-content" data-astro-cid-jo6i4kqk> <p class="footer-text footer-text--strong" data-astro-cid-jo6i4kqk>
+&copy; 2026 雅俗共赏 </p> <p class="footer-text" data-astro-cid-jo6i4kqk>记录技术、阅读与开源更新</p> <p class="footer-text footer-text--secondary" data-astro-cid-jo6i4kqk>
+Built with  <a href="https://astro.build/" target="_blank" rel="noopener noreferrer" class="footer-link" data-astro-cid-jo6i4kqk>
+Astro
+</a> </p> </div> </footer> <button id="back-to-top" class="back-to-top" type="button" aria-label="回到顶部" hidden data-astro-cid-vy5be4ad> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-vy5be4ad> <path d="M18 15l-6-6-6 6" data-astro-cid-vy5be4ad></path> </svg> </button><script type="module" src="/_astro/BackToTop.astro_astro_type_script_index_0_lang.BauWKPlN.js"></script> </body> </html>

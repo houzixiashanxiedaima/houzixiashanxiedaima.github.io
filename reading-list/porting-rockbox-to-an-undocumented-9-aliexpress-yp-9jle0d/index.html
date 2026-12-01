@@ -1,0 +1,466 @@
+<!DOCTYPE html><html lang="zh-CN" data-astro-cid-ju4pidww> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="generator" content="Astro v7.4.13"><!-- Core SEO --><meta name="description" content="Rockbox is a wonderful old custom firmware project for
+a variety of MP3 players and iPods. Flashing rockbox to my Sansa E200
+was a seminal moment for me: computers were everywhere, and if they didn’t "><meta name="keywords"><meta name="author" content="Yuyi"><meta name="robots" content="index, follow"><meta name="googlebot" content="index, follow"><!-- Canonical URL --><link rel="canonical" href="https://blog.yuyins.com/reading-list/porting-rockbox-to-an-undocumented-9-aliexpress-yp-9jle0d/"><!-- Content Security Policy --><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' fonts.googleapis.com; script-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self'; font-src 'self' data: fonts.gstatic.com;"><!-- Theme & Mobile --><meta name="theme-color" content="#f5f0e8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="雅俗共赏"><!-- Language & Regional --><meta http-equiv="Content-Language" content="zh-CN"><link rel="alternate" hreflang="zh-CN" href="https://blog.yuyins.com/reading-list/porting-rockbox-to-an-undocumented-9-aliexpress-yp-9jle0d/"><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://blog.yuyins.com/reading-list/porting-rockbox-to-an-undocumented-9-aliexpress-yp-9jle0d/"><meta property="og:title" content="Porting Rockbox to an undocumented $9 Aliexpress ‘YP3’ MP3 Player with LLMs"><meta property="og:description" content="Rockbox is a wonderful old custom firmware project for
+a variety of MP3 players and iPods. Flashing rockbox to my Sansa E200
+was a seminal moment for me: computers were everywhere, and if they didn’t "><meta property="og:image" content="https://blog.yuyins.com/og-image.png"><meta property="og:image:alt" content="Rockbox is a wonderful old custom firmware project for
+a variety of MP3 players and iPods. Flashing rockbox to my Sansa E200
+was a seminal moment for me: computers were everywhere, and if they didn’t "><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="雅俗共赏"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://blog.yuyins.com/reading-list/porting-rockbox-to-an-undocumented-9-aliexpress-yp-9jle0d/"><meta property="twitter:title" content="Porting Rockbox to an undocumented $9 Aliexpress ‘YP3’ MP3 Player with LLMs"><meta property="twitter:description" content="Rockbox is a wonderful old custom firmware project for
+a variety of MP3 players and iPods. Flashing rockbox to my Sansa E200
+was a seminal moment for me: computers were everywhere, and if they didn’t "><meta property="twitter:image" content="https://blog.yuyins.com/og-image.png"><title>Porting Rockbox to an undocumented $9 Aliexpress ‘YP3’ MP3 Player with LLMs</title><!-- JSON-LD Structured Data --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"雅俗共赏","description":"记录技术、阅读与开源更新的中文博客。","url":"https://blog.yuyins.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://blog.yuyins.com/"},{"@type":"ListItem","position":2,"name":"订阅读物","item":"https://blog.yuyins.com/reading-list"},{"@type":"ListItem","position":3,"name":"Porting Rockbox to an undocumented $9 Aliexpress ‘YP3’ MP3 Player with LLMs","item":"https://blog.yuyins.com/reading-list/porting-rockbox-to-an-undocumented-9-aliexpress-yp-9jle0d/"}]}]}</script><!-- 初始化配色方案 --><script>
+			document.documentElement.setAttribute('data-color', 'stone-amber');
+		</script><style>.chip{background:var(--muted);color:var(--foreground);white-space:nowrap;border:1px solid #0000;border-radius:9999px;align-items:center;gap:.45rem;font-weight:500;line-height:1.4;text-decoration:none;display:inline-flex}.chip:after{content:none!important}.chip--sm{padding:.25rem .625rem;font-size:.8125rem}.chip--md{padding:.375rem .875rem;font-size:.875rem}.chip--interactive{cursor:pointer;transition:background-color .2s,color .2s,opacity .2s}@media (hover:hover){.chip--interactive:not(.chip--active):not(.active):hover{background-color:color-mix(in srgb, var(--accent) 10%, var(--background-subtle,var(--background)));color:color-mix(in srgb, var(--accent-hover) 68%, var(--foreground))}}.chip--active,.chip.active{background-color:color-mix(in srgb, var(--accent) 18%, var(--background-subtle,var(--background)));color:color-mix(in srgb, var(--accent-hover) 82%, var(--foreground));box-shadow:none;border-color:#0000;font-weight:600}.chip--dashed{border-style:dashed;border-color:color-mix(in srgb, var(--accent) 22%, var(--border));background:color-mix(in srgb, var(--background) 70%, var(--muted))}.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style><link rel="stylesheet" href="/_astro/Layout.Bb3WrTDv.css"><style>.article-content{max-width:none}.article-content:lang(en){letter-spacing:0}.article-content:lang(en) pre{letter-spacing:var(--ls-body)}.article-content code:not(pre *){background:color-mix(in srgb, var(--muted) 30%, transparent);color:var(--foreground);border:0;border-radius:.2em;padding:.05em .3em;font-size:.875em;display:inline}.article-content p{margin-bottom:1.25rem}.article-content ul,.article-content ol{margin-bottom:1.25rem;padding-left:1.5rem}.article-content li{margin-bottom:.5rem}.article-content table{max-width:100%;display:block;overflow-x:auto}.blog-post{width:100%;min-width:0;max-width:42rem;margin:0 auto}.back-link{color:var(--muted-foreground);font-size:.8125rem;text-decoration:none;transition:color .2s}.back-link:hover{color:var(--accent-hover)}.blog-post-container[data-astro-cid-veycvx62]{width:100%;margin:0 auto;padding:2rem 0;animation:.3s ease-out fadeIn}.article-header[data-astro-cid-veycvx62]{border-bottom:1px solid var(--border);margin-bottom:2rem;padding-bottom:1rem}.article-header[data-astro-cid-veycvx62] h1[data-astro-cid-veycvx62]{color:var(--foreground);word-break:break-word;margin-bottom:1rem;font-size:2rem;font-weight:700;line-height:1.3}.reading-meta[data-astro-cid-veycvx62]{color:var(--muted-foreground);align-items:center;gap:.5rem;font-size:.875rem;display:flex}.separator[data-astro-cid-veycvx62]{color:var(--border)}.article-content[data-astro-cid-veycvx62]{color:var(--foreground);margin-bottom:3rem;font-size:1.0625rem;line-height:1.8}.article-content[data-astro-cid-veycvx62] h2{margin-top:2rem;margin-bottom:1rem;font-size:1.5rem;font-weight:600}.article-content[data-astro-cid-veycvx62] h3{margin-top:1.5rem;margin-bottom:.75rem;font-size:1.25rem;font-weight:600}.article-content[data-astro-cid-veycvx62] a{color:var(--accent-hover);text-underline-offset:2px;text-decoration:underline}.article-content[data-astro-cid-veycvx62] img{border-radius:.5rem;max-width:100%;height:auto;margin:1.5rem 0}.article-content[data-astro-cid-veycvx62] blockquote{border-left:4px solid var(--border);margin:1.5rem 0;padding-left:1rem}.article-content[data-astro-cid-veycvx62] pre{background:var(--muted);border-radius:.5rem;margin:1.5rem 0;padding:1rem;overflow-x:auto}.article-footer[data-astro-cid-veycvx62]{border-top:1px solid var(--border);flex-direction:column;align-items:center;gap:1.5rem;padding-top:2rem;display:flex}.action-row[data-astro-cid-veycvx62]{justify-content:center;display:flex}.read-original-btn[data-astro-cid-veycvx62]{background-color:var(--foreground);color:var(--background);border-radius:.5rem;align-items:center;gap:.5rem;padding:.75rem 1.5rem;font-weight:500;text-decoration:none;transition:opacity .2s;display:inline-flex}.read-original-btn[data-astro-cid-veycvx62]:hover{opacity:.9}.back-to-list[data-astro-cid-veycvx62]{text-align:center}.back-link--top[data-astro-cid-veycvx62]{margin-bottom:1rem;display:inline-block}
+</style></head> <body data-astro-cid-ju4pidww> <a id="skip-to-content" href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent focus:text-background" data-astro-cid-ju4pidww>Skip to content</a> <header class="header" data-astro-cid-nen7h5rs> <nav class="header-nav" aria-label="Main navigation" data-astro-cid-nen7h5rs> <a href="/" class="header-logo" data-astro-cid-nen7h5rs> 雅俗共赏 </a> <div class="header-links" data-astro-cid-nen7h5rs> <ul class="nav-list" data-astro-cid-nen7h5rs> <li data-astro-cid-nen7h5rs> <a href="/" class="nav-link" data-astro-prefetch="true" data-astro-cid-nen7h5rs> 文章 </a> </li><li data-astro-cid-nen7h5rs> <a href="/category" class="nav-link" data-astro-prefetch="true" data-astro-cid-nen7h5rs> 分类 </a> </li><li data-astro-cid-nen7h5rs> <a href="/reading-list" class="nav-link nav-link--active" aria-current="page" data-astro-prefetch="true" data-astro-cid-nen7h5rs> 订阅 </a> </li><li data-astro-cid-nen7h5rs> <a href="/podcasts" class="nav-link" data-astro-prefetch="true" data-astro-cid-nen7h5rs> 播客 </a> </li><li data-astro-cid-nen7h5rs> <a href="/about" class="nav-link" data-astro-prefetch="true" data-astro-cid-nen7h5rs> 关于 </a> </li> </ul> <div class="header-actions" data-astro-cid-nen7h5rs> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><script>window._$HY||(e=>{let t=e=>e&&e.hasAttribute&&(e.hasAttribute("data-hk")?e:t(e.host&&e.host.nodeType?e.host:e.parentNode));["click", "input"].forEach((o=>document.addEventListener(o,(o=>{if(!e.events)return;let s=t(o.composedPath&&o.composedPath()[0]||o.target);s&&!e.completed.has(s)&&e.events.push([s,o])}))))})(_$HY={events:[],completed:new WeakSet,r:{},fe(){}});</script><!--xs--><astro-island uid="1Jya11" data-solid-render-id="s0" component-url="/_astro/SearchDialog.DhHTGoy4.js" component-export="default" renderer-url="/_astro/client.gb25vClo.js" props="{&quot;recommendations&quot;:[1,[[0,{&quot;slug&quot;:[0,&quot;releases/2026-11-30&quot;],&quot;title&quot;:[0,&quot;GitHub Releases 日报 - 2026-11-30&quot;],&quot;category&quot;:[0,&quot;开源追踪&quot;]}],[0,{&quot;slug&quot;:[0,&quot;releases/2026-11-29&quot;],&quot;title&quot;:[0,&quot;GitHub Releases 日报 - 2026-11-29&quot;],&quot;category&quot;:[0,&quot;开源追踪&quot;]}],[0,{&quot;slug&quot;:[0,&quot;ide-updates/2026-11-29&quot;],&quot;title&quot;:[0,&quot;IDE / SDK 更新 - 2026-11-29&quot;],&quot;category&quot;:[0,&quot;IDE 更新&quot;]}],[0,{&quot;slug&quot;:[0,&quot;releases/2026-11-28&quot;],&quot;title&quot;:[0,&quot;GitHub Releases 日报 - 2026-11-28&quot;],&quot;category&quot;:[0,&quot;开源追踪&quot;]}],[0,{&quot;slug&quot;:[0,&quot;ide-updates/2026-11-28&quot;],&quot;title&quot;:[0,&quot;IDE / SDK 更新 - 2026-11-28&quot;],&quot;category&quot;:[0,&quot;IDE 更新&quot;]}],[0,{&quot;slug&quot;:[0,&quot;releases/2026-11-27&quot;],&quot;title&quot;:[0,&quot;GitHub Releases 日报 - 2026-11-27&quot;],&quot;category&quot;:[0,&quot;开源追踪&quot;]}]]],&quot;data-astro-cid-ac66eqjo&quot;:[0,true]}" ssr client="load" opts="{&quot;name&quot;:&quot;SearchDialog&quot;,&quot;value&quot;:true}" await-children><button data-hk="s00000" class="search-toggle" type="button" aria-label="打开搜索" title="搜索 (⌘K)"><svg class="search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"></circle><path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button><dialog data-hk="s00001" class="search-dialog" aria-label="站内搜索"><div class="search-dialog-card"><div class="search-input-row"><svg class="search-bar-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><div id="pagefind-ui" class="search-pagefind-slot"></div><div class="search-controls"><kbd class="search-kbd">ESC</kbd><button class="search-dialog-close" type="button" aria-label="关闭搜索"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></div><!--$--><div data-hk="s000020" id="search-suggestions" class="search-suggestions"><p class="search-suggestions-title">推荐阅读</p><ul class="search-suggestions-list"><li data-hk="s0000210"><a class="search-suggestion-item" href="/blog/releases/2026-11-30"><span class="search-suggestion-title">GitHub Releases 日报 - 2026-11-30</span><span class="search-suggestion-meta">开源追踪</span></a></li><li data-hk="s0000211"><a class="search-suggestion-item" href="/blog/releases/2026-11-29"><span class="search-suggestion-title">GitHub Releases 日报 - 2026-11-29</span><span class="search-suggestion-meta">开源追踪</span></a></li><li data-hk="s0000212"><a class="search-suggestion-item" href="/blog/ide-updates/2026-11-29"><span class="search-suggestion-title">IDE / SDK 更新 - 2026-11-29</span><span class="search-suggestion-meta">IDE 更新</span></a></li><li data-hk="s0000213"><a class="search-suggestion-item" href="/blog/releases/2026-11-28"><span class="search-suggestion-title">GitHub Releases 日报 - 2026-11-28</span><span class="search-suggestion-meta">开源追踪</span></a></li><li data-hk="s0000214"><a class="search-suggestion-item" href="/blog/ide-updates/2026-11-28"><span class="search-suggestion-title">IDE / SDK 更新 - 2026-11-28</span><span class="search-suggestion-meta">IDE 更新</span></a></li><li data-hk="s0000215"><a class="search-suggestion-item" href="/blog/releases/2026-11-27"><span class="search-suggestion-title">GitHub Releases 日报 - 2026-11-27</span><span class="search-suggestion-meta">开源追踪</span></a></li></ul></div><!--/--></div></dialog><!--astro:end--></astro-island> <link href="/pagefind/pagefind-ui.css" rel="stylesheet"> </div> </div> </nav> </header> <main id="main-content" class="main-content main-content--wide" data-astro-cid-ju4pidww>  <div class="blog-post-container" data-astro-cid-veycvx62> <article class="blog-post" data-pagefind-body data-astro-cid-veycvx62> <a href="/reading-list" class="back-link back-link--top" data-astro-prefetch data-astro-cid-veycvx62>← 返回订阅列表</a> <header class="article-header" data-astro-cid-veycvx62> <h1 data-astro-cid-veycvx62>Porting Rockbox to an undocumented $9 Aliexpress ‘YP3’ MP3 Player with LLMs</h1> <div class="reading-meta" data-astro-cid-veycvx62> <a href="https://jayd.ml/" target="_blank" rel="noopener noreferrer" data-astro-cid-veycvx62="true" class="chip chip--sm chip--interactive source-tag"> jayd.ml </a> <span class="separator" data-astro-cid-veycvx62>·</span> <time data-astro-cid-veycvx62>2026年11月14日</time> </div> </header> <!-- 使用清洗后的安全 HTML 内容 --> <div class="article-content app-prose" lang="zh-CN" data-astro-cid-veycvx62><p><a href="https://www.rockbox.org/" target="_blank" rel="noopener noreferrer">Rockbox</a> is a wonderful old custom firmware project for
+a variety of MP3 players and iPods. Flashing rockbox to my <a href="https://en.wikipedia.org/wiki/Sansa_e200_series" target="_blank" rel="noopener noreferrer">Sansa E200</a>
+was a seminal moment for me: computers were everywhere, and if they didn’t do
+cool things, it was because no one had bothered to program them to do so. Looking
+back, that played no small part in my choice of career.</p>
+
+<p>It seems like in 2026 there aren’t any cheap MP3 players that Rockbox supports 
+though. Reverse engineering an embedded platform like this is one of the hardest
+things I can think of, and I had decided to pay the big bucks for one of those
+delicious subsidized token plans to try and push it as hard as I could, and
+I did have a dirt cheap $9 Aliexpress MP3 player lying around.</p>
+
+<p>TL;DR: it ported Rockbox to a 512 KiB player, I was barely involved. 
+Then, I had it build a re-usable toolkit/set of skills for future ports based on
+what worked from the first attempt approach, and Claude was able to get Rockbox 
+running on another MP3 player (TS47) in 4 hours.</p>
+
+
+
+<p><strong>I made a quick website for the project: <a href="https://rockslop.jayd.ml/" target="_blank" rel="noopener noreferrer">https://rockslop.jayd.ml</a></strong></p>
+
+<p>Here is the porting toolkit: <a href="https://github.com/jaydens-tasty-slop/auto-rockbox" target="_blank" rel="noopener noreferrer">auto-rockbox</a></p>
+
+<h2>Enter: The YP3</h2>
+
+<p><img alt="listing from aliexpress" src="https://jayd.ml/assets/posts/2026-11-14-rockbox-on-yp3/listing.png" /></p>
+
+<p>This is an unbranded player, sold under a variety of fake consonant soup brands
+on Amazon as well as Aliexpress. You can order them wholesale from Alibaba for
+less than $7 or so each.</p>
+
+<p>It calls itself a <code>yp3_2.0.43</code> in the “About” menu as. <a href="https://www.aliexpress.us/item/3256807764385286.html" target="_blank" rel="noopener noreferrer">This appears to be a listing for a YP3</a> - the original is gone. I paid $9.71 for mine, shipped.</p>
+
+<blockquote>
+  <p>NOTE: Before you run off and buy one, I have another rockbox port that is probably
+a week or two out, it is booting and stable, just needs more acceptance testing.
+This device is extremely similar but has 4 MiB PSRAM, so it has fewer compromises</p>
+
+  <p><a href="https://www.tengsen.vip/pages/mp3-player-w1.html" target="_blank" rel="noopener noreferrer">This was $20 on sale</a></p>
+
+  <p>I also have a stack of other random MP3 players I intend to repeat this with</p>
+
+  <p>See the project website: <a href="https://rockslop.jayd.ml/" target="_blank" rel="noopener noreferrer">https://rockslop.jayd.ml</a></p>
+</blockquote>
+
+<h3>Special thanks</h3>
+
+<p>If anyone gets credit for this rockbox port, it’s <a href="https://github.com/ilyakurdyukov/smartlink_flash" target="_blank" rel="noopener noreferrer">ilyakurdyukov</a> - they figured out how to get it into ROM Download
+mode (Down + USB), and wrote a utility to dump / write flash. Then I could be
+a little slop kiddie and not have to use a soldering iron.</p>
+
+<p>See <a href="https://rockslop.jayd.ml/players/yp3/" target="_blank" rel="noopener noreferrer">the YP3 page</a> on the project
+website for more info.</p>
+
+<h2>The good:</h2>
+
+<ul>
+  <li>It costs $9. If it breaks buy another one.</li>
+  <li>USB-C and Blueooth!</li>
+  <li>There is a physical reset button, device is easily recoverable</li>
+  <li>Unbrickable (if you keep stock bootloader): holding down and resetting brings
+you into a DFU USB download mode.</li>
+  <li>Someone already figured out how to flash and interact with ROM DFU</li>
+  <li>That ROM DFU mode lets you poke flash and RAM.</li>
+</ul>
+
+<h2>The bad</h2>
+
+<ul>
+  <li><strong>SoC:</strong> Complete mystery meat Chinese “Smartlink SL6801” / Jointbees. Does
+not exist online
+    <ul>
+      <li>2x Cortext-M4 r0p1 cpuID <code>0x410fc241</code></li>
+      <li>192 MHz (stock does not vary CPU freq). Has an FPU</li>
+      <li>Capable of Execute In Place (XIP) from flash, but no cache at all. Slow as dirt.</li>
+      <li>When XIP-ing code, cpu1 always waits behind cpu0 and can stall indefinitely
+if cpu0 is continuously fetching instructions from flash. Very easy to deadlock</li>
+    </ul>
+  </li>
+  <li><strong>SRAM</strong> 512 KiB plus about ~30 KiB for packets for the bluetooth radio.</li>
+  <li>2 MB Flash ROM</li>
+  <li>128x160 full color LCD (RGB565)</li>
+  <li>Only 5 buttons - a dpad with a center press (center press is power &amp; wired to 
+PMU)</li>
+  <li>Bluetooth (with an undocumented stack)</li>
+</ul>
+
+<p>It has 512KiB of SRAM, and the smallest existing Rockbox target was 2 MiB, I was
+already scrolling Aliexpress for another one, but the LLM said “trust me bro I 
+can make it happen” and I decided to try its luck.</p>
+
+<h2>The ugly</h2>
+
+<ul>
+  <li>While the hardware is cheap but functional, stock OS is painful to use</li>
+  <li>It regularly crashes and watchdogs when in USB transfer mode</li>
+</ul>
+
+<h1>Where the port ended up</h1>
+
+<p><img alt="frequency response" src="https://jayd.ml/assets/posts/2026-11-14-rockbox-on-yp3/booted.jpg" /></p>
+
+<p>YP3 running Rockbox</p>
+
+<p>After about a week it was booting a build of Rockbox on a crash diet - every
+single buffer had been cut to the bone, but it could start and play audio. 
+Tuning, bug fixing, etc took another month or so.</p>
+
+<p>I am not aware of anything that isn’t working hardware wise.</p>
+
+<p>The main feature you lose is concurrency while playing music and plugins. Codecs
+and plugins are already loaded and swapped around at runtime with normal Rockbox,
+but on this player there is one shared 128 KiB arena for both, so starting a 
+plugin stops music playback.</p>
+
+<h2>Other cuts include:</h2>
+
+<ul>
+  <li>No voice</li>
+  <li>Only English is supported</li>
+  <li><strong>DSP:</strong> No pitch/speed control, surround, crossfade</li>
+  <li>Cuesheets</li>
+  <li>album art</li>
+  <li>Theme backdrop pictures</li>
+  <li>No dircache, so folders are read straight from SD card
+    <ul>
+      <li>Large folders are truncated by default at 256 (configurable from 32 to 512)</li>
+    </ul>
+  </li>
+  <li>Playlists are capped at 400</li>
+  <li>Codecs: WMA Pro, Musepack (MPC), RealAudio (Cook), and the chiptune formats 
+SID, NSF, VGM, KSS, HES, SGC, ASAP. WavPack (16-bit), (24-bit/96 kHz)</li>
+</ul>
+
+<h2>What made it, somehow:</h2>
+
+<ul>
+  <li>MP3 (up to 320 kbps), AAC/M4A (AAC+ too, HE-AAC v2 plays in mono),
+WMA, Opus (up to ~192 kbps), Ogg Vorbis, FLAC (stereo, up to 24-bit/96 kHz), 
+ALAC, WAV, AIFF, AU, TTA, APE, Speex, MOD, SPC, AY, GBS, A52/AC3, ATRAC3, 
+Shorten, ADX, VOX, SMAF.</li>
+  <li>
+    <p>The database.</p>
+
+    <p>The database has a new variant that is disk only and has synchronous, blocking
+updates (ie the player shows a loading screen and stops music when it refreshes
+and doesn’t refresh in background). I think it also cut the “songs by letter”
+menu.</p>
+
+    <p>The database requests memory for its menus at runtime, and depending on the
+size of your theme it can refuse to open the menus.</p>
+  </li>
+  <li>Themes, without backgrounds. load and work, although heavy themes can cause the
+database to stop opening (handled gracefully with a warning)</li>
+  <li>
+    <p>Bluetooth</p>
+
+    <p>Overnight Claude reverse engineered the bluetooth stack and wrote a bluetooth 
+HAL for Rockbox. I asked it before I went to bed and it was working in the
+morning.</p>
+
+    <p>No binary blobs are shipped: the bt stack is burned into chip ROM (not flash),
+and the YP3 bluetooth driver calls into the stack.</p>
+  </li>
+</ul>
+
+<h4>A note on codecs</h4>
+
+<p>Most of the codecs run from SRAM as normal. MP3, AAC, WMA, Vorbis and Opus, 
+however, wouldn’t fit in our arena nicely, so they run from flash.</p>
+
+<p>But, our XIP flash is dirt slow, so lots of very careful profiling was done to 
+move hot code loops back into SRAM. This kind of profiling had to be done
+all over Rockbox to get hot loops into SRAM - font rendering, alpha blending,
+scrolling, etc. This is where most of the “weeks of polishing” went.</p>
+
+<h3>Battery Life</h3>
+
+<p>Largely comparable to stock. I hooked the player up to the PC’s line in or
+fake bluetooth sink and set it to repeat Daft Punks <em>Random Access Memories</em>. A 
+script on the PC detected when it cut out.</p>
+
+<p><strong>Stock:</strong> 21.29 hours wired, 20.07 on Bluetooth</p>
+
+<p><strong>Rockbox:</strong> 20.07 hours wired, 19.3 on Bluetooth</p>
+
+<p>There was some variation in the battery voltage at start, and this was just
+one run, so expect some variation.</p>
+
+<p>Battery life is surprisingly impressive on this player,</p>
+
+<h1>Approach</h1>
+
+<p>I’m one of those software guys, I can’t solder or find UART pads to save my life.
+This was an entirely software only port; I haven’t ever opened mine up.</p>
+
+<p>I hooked up ghidra-mcp and let it start pulling the firmware apart. It figured
+out how to inject tasks into the running RTOS (FreeRTOS) in bootloader mode. 
+This allowed it to probe the hardware and even write drivers before attempting a
+Rockbox boot.</p>
+
+<p>To be clear: this is <em>100% vibecoded</em>. I have only glanced at some of the code 
+it wrote. I contributed my approach to development and testing, was the PM and 
+QA person, and the agent’s little meat robot to reboot it when it crashed or 
+wander around my house with headphones on while it tuned the bluetooth radio.
+I haven’t doneC and firmware development for years.</p>
+
+<h2>Cleanroom</h2>
+
+<p>Initially I let the same agent do the reverse engineering as implementation.
+Later I had it go through and rip out anything that wasn’t a hardware fact (ie
+a register) and re-did the drivers with a cleanroom setup. One dirty agent with
+Ghidra, one referee agent in between to make sure nothing leaks, and the implementation
+agent. Subsequent ports used a variation of this setup from the beginning</p>
+
+<p>The most work I have done personally on this project is writing this blog post.</p>
+
+<h2>Robotic eyes and ears</h2>
+
+<p><img alt="eternally patient claude is always watching" src="https://jayd.ml/assets/posts/2026-11-14-rockbox-on-yp3/claude_is_watching.jpg" /></p>
+
+<ul>
+  <li>Webcam pointed at the screen, so the model could see what the player was
+doing and to work on the LCD drivers.</li>
+  <li>
+    <p>Webcam mic for bringing up the speaker</p>
+
+    <p>(had to yell at Claude when it decided to start playing tones at 2 AM)</p>
+  </li>
+  <li>
+    <p>Headphone jack plugged into Line In on my PC (finally, I used it!!)</p>
+
+    <p>This allowed it to test and tune audio output.</p>
+  </li>
+  <li>Bluetooth adapter. I plugged in a bluetooth adapter and gave it full reign
+for testing. It used Google’s <a href="https://google.github.io/bumble/" target="_blank" rel="noopener noreferrer">Bumble</a> python
+bluetooth stack to have the PC pretend to be headphones</li>
+  <li>Claude kept picking “We Will Rock You” as a test track. I choose to believe this
+is evidence of a subtle sense of humor when working on a Rockbox port</li>
+</ul>
+
+<h3>Opus 5.5 »»»&gt; Sol</h3>
+
+<p>This port was started with Codex/Sol 5.6. It was making progress, but was incredibly
+risk averse and slow. It took it 5 days or so and dozens of manual resets on my
+part until it felt ready to flash something and boot it.</p>
+
+<p>I should have told it how to figure out how to arm the watchdog and reboot into
+download mode itself sooner. Codex got it to showing the rockbox logo with buggy
+drivers stubbed out, but had clearly lost its mind in the meantime. I hadn’t 
+been paying attention too closely, but as it had spun around it had:</p>
+
+<ul>
+  <li>Created 55 GB of files in 2,567 dirs. 3.87 million files total</li>
+  <li>443 one off tool scripts, 384 documents written</li>
+  <li>an incredibly paranoid flasher that would check each block as it was written 
+and took 15 minutes to write 2 MiB
+    <ul>
+      <li>
+        <p>This flashing script - and many other tool scripts - would check the sha256
+of the <em>documentation files they depended on</em> to ensure nothing had changed.</p>
+
+        <p>It’s kind of beautiful in its own insane way: this seems to be an attempt to
+work around multiple agents and memory limits. Madness though</p>
+      </li>
+    </ul>
+  </li>
+  <li>An MCP server with tons of ceremony and tools around flashing things, running 
+tests, etc</li>
+</ul>
+
+<p>Claude immediately threw that garbage away and wrote like a few python scripts
+to use instead. Auto mode in claude code helped too.</p>
+
+<p>The subsequent TS17 port went from me plugging it in to a usable alpha build
+in about 4 hours with Opus 5.5 (there was little to re-use from the YP3 other 
+than scripts and skills).</p>
+
+<h3>Bidirectional Rockbox Dev Shell</h3>
+
+<p>This is one of the most valuable things it did. Rockbox has an existing one-way USB 
+serial driver for logs. I had that extended to have dozens of little commands to
+drive the player, everything from injecting keypresses to taking screenshots to 
+debugging the bluetooth radio.</p>
+
+<p>This was critical for completely hands off development - I had it build a torture
+test suite in Python that would monkey-test the player for hours, pressing
+buttons at random. Many bugs were found doing this - including some in Rockbox
+upstream. At this point the player has hundreds of hours of bench testing under
+Rockbox - I could just leave it running and Claude would patiently watch the
+test logs for new failures to diagnose and fix.</p>
+
+<p>An agent can reboot to recovery, flash firmware, reboot into Rockbox, run tests,
+see what is on the screen, hear what it is doing, completely on its own. Most of
+the development of this project happened while I was asleep.</p>
+
+<h3>Audio Tuning</h3>
+
+<p>For audio (and battery endurance testing) Claude had me set up a 3.5 mm splitter 
+with one end going into the PC’s Line In and the other going into real 
+headphones to provide an actual load.</p>
+
+<p>Then I had it build a test suite and file that plays a variety of sweeps and 
+test tones. I used an Apple lightning adapter to use as the ground truth for this
+setup, then used it to compare audio levels and frequency response.</p>
+
+<p>My PC’s sound card is not high sensitivity equipment, but this is enough of a 
+sanity check for me.</p>
+
+<p><img alt="frequency response" src="https://jayd.ml/assets/posts/2026-11-14-rockbox-on-yp3/fr.png" /></p>
+
+<h4>More charts that I don’t understand</h4>
+
+<p><img alt="Harmonic distortion vs fundemental frequency" src="https://jayd.ml/assets/posts/2026-11-14-rockbox-on-yp3/hd_freq.png" />
+<img alt="total harmonic distortion vs level" src="https://jayd.ml/assets/posts/2026-11-14-rockbox-on-yp3/thdn_level.png" /></p>
+
+<h3>The Hardest Parts</h3>
+
+<p>There were two tricky things to work out that Claude struggled to fix. 
+The exact power off sequence took quite a few tries, probably because it was the 
+only thing I had to be there to test, it couldn’t just work on it for hours 
+overnight.</p>
+
+<p>The other crazy bug was that the FM radio sounded terrible. You
+could tune to a station, but the sound was distorted and clipped. Claude spent
+forever trying to figure out why, but eventually I noticed that the frequency
+it was tuned to did not match the station identifier over the air.</p>
+
+<p>It turns out the tuner had been set up with a slightly wrong clock source, so it
+was ~4 MhZ off. It just so happened to work out that when I tuned it to my test
+station, it could kind of lock on to another one, but sounded terrible.</p>
+
+<h1>Other New Features</h1>
+
+<h2>Plugin Psychosis</h2>
+
+<p>I told Claude to port as many games as it could to Rockbox.</p>
+
+<p>This release adds <strong>THREE HUNDRED AND FIFTY SEVEN</strong> new plugins. That is not a 
+typo: 357. Most of these are ports, a few are originals. Given the quantity here
+I haven’t done enough QA here.</p>
+
+<h3>Originals</h3>
+
+<h4>RockGPT</h4>
+
+<p>This is going to get its own blog post because it is deeply amusing. A ~1 million
+param model running on your MP3 player. Almost coherent, fine tuned to be aloof
+and dismissive of humanity. Weights are streamed from SD card. Crazy</p>
+
+<h4>RockTrack</h4>
+
+<p>A little tracker/chiptune editor for Rockbox. I haven’t had a ton of time to 
+test this one. Probably needs ergonomic improvements.</p>
+
+<h4>Video Player</h4>
+
+<p>Rockbox’s existing mpegplayer didn’t fit on the YP3 and I didn’t want to hack
+it up too much, so I had Claude write a new one, with a nicer pixel art UI,
+MKV support. AVI, MKV, MP4; MPEG-1/2, MJPEG.</p>
+
+<h3>Ports</h3>
+
+<p>There are too many to list. <a href="https://rockslop.jayd.ml/features/" target="_blank" rel="noopener noreferrer">Here is the full set of ports</a></p>
+
+<ul>
+  <li>Anarch - FOSS DOOM clone</li>
+  <li>Celeste Classic - Platformer Maddy Thorson, Noel Berry</li>
+  <li>MicroCity City builder, jhhoward</li>
+  <li>Prizm Racing, Racing, duarteapcoelho</li>
+  <li>Rockcraft Minecraft-style block sandbox, port of Blocks-TI-84 by The Science Elf, MIT</li>
+  <li>Terrario, Terraria-like KBD2</li>
+  <li>Jet Island, 3D island demo CubeCoders</li>
+  <li>Rock88, 3D rendered Film player demo JetExamples</li>
+</ul>
+
+<h4>Bulk Ports</h4>
+
+<p>We got to stupid plugin numbers by writing compat shims/libraries for several 
+popular open source players:</p>
+
+<ul>
+  <li><a href="https://www.arduboy.com/" target="_blank" rel="noopener noreferrer">Arduboy</a>: 240</li>
+  <li><a href="https://www.pokitto.com/" target="_blank" rel="noopener noreferrer">Pokitto</a>: 23</li>
+  <li><a href="https://flipper.net/" target="_blank" rel="noopener noreferrer">Flipper Zero</a>: 33</li>
+  <li><a href="https://jayd.ml/2026/11/14/gamebuino" target="_blank" rel="noopener noreferrer">Gamebuino</a>: 17</li>
+</ul>
+
+<h2>Misc Features</h2>
+
+<ul>
+  <li>Enhanced RDS: program type names, call letters, clock time, RadioText+ 
+(artist/title)</li>
+  <li>Charge limiter (hardware dependent, allows 50-100% cap)</li>
+  <li>
+    <p>Bluetooth HID drivers</p>
+
+    <p>Yes, you can pair a PS4 controller or keyboard to Rockbox. I wanted to see how 
+much we could do with the existing Bluetooth stack</p>
+  </li>
+  <li>Bluetooth headset battery level detection, with an icon in the status bar</li>
+</ul>
+
+<h2>Themes</h2>
+
+<p>I had it port some themes from the Rockbox website to work on this screensize, 
+add a bluetooth status icon, and it generated 5 original themes: Ukiyo (my 
+favorite), Asterism, Chaldani, Lavenia, Cyanotype.</p>
+
+<p><img alt="Now playing" src="https://jayd.ml/assets/posts/2026-11-14-rockbox-on-yp3/themes-nowplaying.png" /></p>
+
+<p><img alt="Menus" src="https://jayd.ml/assets/posts/2026-11-14-rockbox-on-yp3/themes-menus.png" /></p>
+
+<blockquote>
+  <p>Note: This is a WIP screenshot, there have been bug fixes &amp; some of these got
+cut because of unclear licensing.</p>
+</blockquote>
+
+<p>Note that heavy themes can cause some issues, so I would suggest sticking with
+lightweight ones.</p>
+
+<h1>Fin</h1>
+
+<p>Well, reverse engineering a completely undocumented chipset was one of the 
+hardest things I could think of to do, and Claude can ace it. I’m planning on
+porting Rockbox to a bunch of other cheap MP3 players.</p>
+
+<p><a href="https://rockslop.jayd.ml/players/" target="_blank" rel="noopener noreferrer">THEY ALL SHALL RUN ROCKBOX!</a></p>
+
+<h1>Appendix: Identifying a YP3</h1>
+
+<p>There are lots of clones that look like each other. The YP3 specifically:</p>
+
+<ul>
+  <li>Only has 5 buttons - dpad and center
+    <ul>
+      <li>no power, volume</li>
+      <li>symbols molded into buttons, not printed on them in white</li>
+    </ul>
+  </li>
+  <li>Has a reset pinhole on the <em>right</em></li>
+  <li>Speaker on <em>top</em> rear</li>
+  <li>USB on bottom right, headphone jack on left</li>
+  <li>SD card on the left</li>
+  <li>I think they’re all black</li>
+</ul>
+
+<p>Also, these screens are made of cheese, you’ll want a screen protector.</p></div> <footer class="article-footer" data-astro-cid-veycvx62> <div class="action-row" data-astro-cid-veycvx62> <a href="https://jayd.ml/2026/11/14/rockbox-on-yp3.html" target="_blank" rel="noopener noreferrer" class="read-original-btn" data-astro-cid-veycvx62>
+阅读原文
+</a> </div> <div class="back-to-list" data-astro-cid-veycvx62> <a href="/reading-list" class="back-link" data-astro-prefetch data-astro-cid-veycvx62>← 返回订阅列表</a> </div> </footer> </article> </div>  </main> <footer class="site-footer" aria-label="Site footer" data-astro-cid-jo6i4kqk> <div class="footer-content" data-astro-cid-jo6i4kqk> <p class="footer-text footer-text--strong" data-astro-cid-jo6i4kqk>
+&copy; 2026 雅俗共赏 </p> <p class="footer-text" data-astro-cid-jo6i4kqk>记录技术、阅读与开源更新</p> <p class="footer-text footer-text--secondary" data-astro-cid-jo6i4kqk>
+Built with  <a href="https://astro.build/" target="_blank" rel="noopener noreferrer" class="footer-link" data-astro-cid-jo6i4kqk>
+Astro
+</a> </p> </div> </footer> <button id="back-to-top" class="back-to-top" type="button" aria-label="回到顶部" hidden data-astro-cid-vy5be4ad> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-vy5be4ad> <path d="M18 15l-6-6-6 6" data-astro-cid-vy5be4ad></path> </svg> </button><script type="module" src="/_astro/BackToTop.astro_astro_type_script_index_0_lang.BauWKPlN.js"></script> </body> </html>
