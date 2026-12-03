@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="zh-CN" data-astro-cid-ju4pidww> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="generator" content="Astro v7.4.14"><!-- Core SEO --><meta name="description" content="Securing your API keys is an annoying affair. We're all guilty of making one big
+        credential and then reusing it across different agents and services because it's
+        just convenient. Hell,"><meta name="keywords"><meta name="author" content="Yuyi"><meta name="robots" content="index, follow"><meta name="googlebot" content="index, follow"><!-- Canonical URL --><link rel="canonical" href="https://blog.yuyins.com/reading-list/temporary-credentials-travel-with-requests-2dhnfs/"><!-- Content Security Policy --><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' fonts.googleapis.com; script-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self'; font-src 'self' data: fonts.gstatic.com;"><!-- Theme & Mobile --><meta name="theme-color" content="#f5f0e8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="雅俗共赏"><!-- Language & Regional --><meta http-equiv="Content-Language" content="zh-CN"><link rel="alternate" hreflang="zh-CN" href="https://blog.yuyins.com/reading-list/temporary-credentials-travel-with-requests-2dhnfs/"><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://blog.yuyins.com/reading-list/temporary-credentials-travel-with-requests-2dhnfs/"><meta property="og:title" content="Temporary credentials travel with requests"><meta property="og:description" content="Securing your API keys is an annoying affair. We're all guilty of making one big
+        credential and then reusing it across different agents and services because it's
+        just convenient. Hell,"><meta property="og:image" content="https://blog.yuyins.com/og-image.png"><meta property="og:image:alt" content="Securing your API keys is an annoying affair. We're all guilty of making one big
+        credential and then reusing it across different agents and services because it's
+        just convenient. Hell,"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="雅俗共赏"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://blog.yuyins.com/reading-list/temporary-credentials-travel-with-requests-2dhnfs/"><meta property="twitter:title" content="Temporary credentials travel with requests"><meta property="twitter:description" content="Securing your API keys is an annoying affair. We're all guilty of making one big
+        credential and then reusing it across different agents and services because it's
+        just convenient. Hell,"><meta property="twitter:image" content="https://blog.yuyins.com/og-image.png"><title>Temporary credentials travel with requests</title><!-- JSON-LD Structured Data --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"雅俗共赏","description":"记录技术、阅读与开源更新的中文博客。","url":"https://blog.yuyins.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://blog.yuyins.com/"},{"@type":"ListItem","position":2,"name":"订阅读物","item":"https://blog.yuyins.com/reading-list"},{"@type":"ListItem","position":3,"name":"Temporary credentials travel with requests","item":"https://blog.yuyins.com/reading-list/temporary-credentials-travel-with-requests-2dhnfs/"}]}]}</script><!-- 初始化配色方案 --><script>
+			document.documentElement.setAttribute('data-color', 'stone-amber');
+		</script><style>.chip{background:var(--muted);color:var(--foreground);white-space:nowrap;border:1px solid #0000;border-radius:9999px;align-items:center;gap:.45rem;font-weight:500;line-height:1.4;text-decoration:none;display:inline-flex}.chip:after{content:none!important}.chip--sm{padding:.25rem .625rem;font-size:.8125rem}.chip--md{padding:.375rem .875rem;font-size:.875rem}.chip--interactive{cursor:pointer;transition:background-color .2s,color .2s,opacity .2s}@media (hover:hover){.chip--interactive:not(.chip--active):not(.active):hover{background-color:color-mix(in srgb, var(--accent) 10%, var(--background-subtle,var(--background)));color:color-mix(in srgb, var(--accent-hover) 68%, var(--foreground))}}.chip--active,.chip.active{background-color:color-mix(in srgb, var(--accent) 18%, var(--background-subtle,var(--background)));color:color-mix(in srgb, var(--accent-hover) 82%, var(--foreground));box-shadow:none;border-color:#0000;font-weight:600}.chip--dashed{border-style:dashed;border-color:color-mix(in srgb, var(--accent) 22%, var(--border));background:color-mix(in srgb, var(--background) 70%, var(--muted))}.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style><link rel="stylesheet" href="/_astro/Layout.gu4MJ7-e.css"><style>.article-content{max-width:none}.article-content:lang(en){letter-spacing:0}.article-content:lang(en) pre{letter-spacing:var(--ls-body)}.article-content code:not(pre *){background:color-mix(in srgb, var(--muted) 30%, transparent);color:var(--foreground);border:0;border-radius:.2em;padding:.05em .3em;font-size:.875em;display:inline}.article-content p{margin-bottom:1.25rem}.article-content ul,.article-content ol{margin-bottom:1.25rem;padding-left:1.5rem}.article-content li{margin-bottom:.5rem}.article-content table{max-width:100%;display:block;overflow-x:auto}.blog-post{width:100%;min-width:0;max-width:42rem;margin:0 auto}.back-link{color:var(--muted-foreground);font-size:.8125rem;text-decoration:none;transition:color .2s}.back-link:hover{color:var(--accent-hover)}.blog-post-container[data-astro-cid-veycvx62]{width:100%;margin:0 auto;padding:2rem 0;animation:.3s ease-out fadeIn}.article-header[data-astro-cid-veycvx62]{border-bottom:1px solid var(--border);margin-bottom:2rem;padding-bottom:1rem}.article-header[data-astro-cid-veycvx62] h1[data-astro-cid-veycvx62]{color:var(--foreground);word-break:break-word;margin-bottom:1rem;font-size:2rem;font-weight:700;line-height:1.3}.reading-meta[data-astro-cid-veycvx62]{color:var(--muted-foreground);align-items:center;gap:.5rem;font-size:.875rem;display:flex}.separator[data-astro-cid-veycvx62]{color:var(--border)}.article-content[data-astro-cid-veycvx62]{color:var(--foreground);margin-bottom:3rem;font-size:1.0625rem;line-height:1.8}.article-content[data-astro-cid-veycvx62] h2{margin-top:2rem;margin-bottom:1rem;font-size:1.5rem;font-weight:600}.article-content[data-astro-cid-veycvx62] h3{margin-top:1.5rem;margin-bottom:.75rem;font-size:1.25rem;font-weight:600}.article-content[data-astro-cid-veycvx62] a{color:var(--accent-hover);text-underline-offset:2px;text-decoration:underline}.article-content[data-astro-cid-veycvx62] img{border-radius:.5rem;max-width:100%;height:auto;margin:1.5rem 0}.article-content[data-astro-cid-veycvx62] blockquote{border-left:4px solid var(--border);margin:1.5rem 0;padding-left:1rem}.article-content[data-astro-cid-veycvx62] pre{background:var(--muted);border-radius:.5rem;margin:1.5rem 0;padding:1rem;overflow-x:auto}.article-footer[data-astro-cid-veycvx62]{border-top:1px solid var(--border);flex-direction:column;align-items:center;gap:1.5rem;padding-top:2rem;display:flex}.action-row[data-astro-cid-veycvx62]{justify-content:center;display:flex}.read-original-btn[data-astro-cid-veycvx62]{background-color:var(--foreground);color:var(--background);border-radius:.5rem;align-items:center;gap:.5rem;padding:.75rem 1.5rem;font-weight:500;text-decoration:none;transition:opacity .2s;display:inline-flex}.read-original-btn[data-astro-cid-veycvx62]:hover{opacity:.9}.back-to-list[data-astro-cid-veycvx62]{text-align:center}.back-link--top[data-astro-cid-veycvx62]{margin-bottom:1rem;display:inline-block}
+</style></head> <body data-astro-cid-ju4pidww> <a id="skip-to-content" href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent focus:text-background" data-astro-cid-ju4pidww>Skip to content</a> <header class="header" data-astro-cid-nen7h5rs> <nav class="header-nav" aria-label="Main navigation" data-astro-cid-nen7h5rs> <a href="/" class="header-logo" data-astro-cid-nen7h5rs> 雅俗共赏 </a> <div class="header-links" data-astro-cid-nen7h5rs> <ul class="nav-list" data-astro-cid-nen7h5rs> <li data-astro-cid-nen7h5rs> <a href="/" class="nav-link" data-astro-prefetch="true" data-astro-cid-nen7h5rs> 文章 </a> </li><li data-astro-cid-nen7h5rs> <a href="/category" class="nav-link" data-astro-prefetch="true" data-astro-cid-nen7h5rs> 分类 </a> </li><li data-astro-cid-nen7h5rs> <a href="/reading-list" class="nav-link nav-link--active" aria-current="page" data-astro-prefetch="true" data-astro-cid-nen7h5rs> 订阅 </a> </li><li data-astro-cid-nen7h5rs> <a href="/podcasts" class="nav-link" data-astro-prefetch="true" data-astro-cid-nen7h5rs> 播客 </a> </li><li data-astro-cid-nen7h5rs> <a href="/about" class="nav-link" data-astro-prefetch="true" data-astro-cid-nen7h5rs> 关于 </a> </li> </ul> <div class="header-actions" data-astro-cid-nen7h5rs> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><script>window._$HY||(e=>{let t=e=>e&&e.hasAttribute&&(e.hasAttribute("data-hk")?e:t(e.host&&e.host.nodeType?e.host:e.parentNode));["click", "input"].forEach((o=>document.addEventListener(o,(o=>{if(!e.events)return;let s=t(o.composedPath&&o.composedPath()[0]||o.target);s&&!e.completed.has(s)&&e.events.push([s,o])}))))})(_$HY={events:[],completed:new WeakSet,r:{},fe(){}});</script><!--xs--><astro-island uid="21Sbjz" data-solid-render-id="s0" component-url="/_astro/SearchDialog.DhHTGoy4.js" component-export="default" renderer-url="/_astro/client.gb25vClo.js" props="{&quot;recommendations&quot;:[1,[[0,{&quot;slug&quot;:[0,&quot;ide-updates/2026-12-03&quot;],&quot;title&quot;:[0,&quot;IDE / SDK 更新 - 2026-12-03&quot;],&quot;category&quot;:[0,&quot;IDE 更新&quot;]}],[0,{&quot;slug&quot;:[0,&quot;ide-updates/2026-12-02&quot;],&quot;title&quot;:[0,&quot;IDE / SDK 更新 - 2026-12-02&quot;],&quot;category&quot;:[0,&quot;IDE 更新&quot;]}],[0,{&quot;slug&quot;:[0,&quot;releases/2026-11-30&quot;],&quot;title&quot;:[0,&quot;GitHub Releases 日报 - 2026-11-30&quot;],&quot;category&quot;:[0,&quot;开源追踪&quot;]}],[0,{&quot;slug&quot;:[0,&quot;releases/2026-11-29&quot;],&quot;title&quot;:[0,&quot;GitHub Releases 日报 - 2026-11-29&quot;],&quot;category&quot;:[0,&quot;开源追踪&quot;]}],[0,{&quot;slug&quot;:[0,&quot;ide-updates/2026-11-29&quot;],&quot;title&quot;:[0,&quot;IDE / SDK 更新 - 2026-11-29&quot;],&quot;category&quot;:[0,&quot;IDE 更新&quot;]}],[0,{&quot;slug&quot;:[0,&quot;releases/2026-11-28&quot;],&quot;title&quot;:[0,&quot;GitHub Releases 日报 - 2026-11-28&quot;],&quot;category&quot;:[0,&quot;开源追踪&quot;]}]]],&quot;data-astro-cid-ac66eqjo&quot;:[0,true]}" ssr client="load" opts="{&quot;name&quot;:&quot;SearchDialog&quot;,&quot;value&quot;:true}" await-children><button data-hk="s00000" class="search-toggle" type="button" aria-label="打开搜索" title="搜索 (⌘K)"><svg class="search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"></circle><path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button><dialog data-hk="s00001" class="search-dialog" aria-label="站内搜索"><div class="search-dialog-card"><div class="search-input-row"><svg class="search-bar-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><div id="pagefind-ui" class="search-pagefind-slot"></div><div class="search-controls"><kbd class="search-kbd">ESC</kbd><button class="search-dialog-close" type="button" aria-label="关闭搜索"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></div><!--$--><div data-hk="s000020" id="search-suggestions" class="search-suggestions"><p class="search-suggestions-title">推荐阅读</p><ul class="search-suggestions-list"><li data-hk="s0000210"><a class="search-suggestion-item" href="/blog/ide-updates/2026-12-03"><span class="search-suggestion-title">IDE / SDK 更新 - 2026-12-03</span><span class="search-suggestion-meta">IDE 更新</span></a></li><li data-hk="s0000211"><a class="search-suggestion-item" href="/blog/ide-updates/2026-12-02"><span class="search-suggestion-title">IDE / SDK 更新 - 2026-12-02</span><span class="search-suggestion-meta">IDE 更新</span></a></li><li data-hk="s0000212"><a class="search-suggestion-item" href="/blog/releases/2026-11-30"><span class="search-suggestion-title">GitHub Releases 日报 - 2026-11-30</span><span class="search-suggestion-meta">开源追踪</span></a></li><li data-hk="s0000213"><a class="search-suggestion-item" href="/blog/releases/2026-11-29"><span class="search-suggestion-title">GitHub Releases 日报 - 2026-11-29</span><span class="search-suggestion-meta">开源追踪</span></a></li><li data-hk="s0000214"><a class="search-suggestion-item" href="/blog/ide-updates/2026-11-29"><span class="search-suggestion-title">IDE / SDK 更新 - 2026-11-29</span><span class="search-suggestion-meta">IDE 更新</span></a></li><li data-hk="s0000215"><a class="search-suggestion-item" href="/blog/releases/2026-11-28"><span class="search-suggestion-title">GitHub Releases 日报 - 2026-11-28</span><span class="search-suggestion-meta">开源追踪</span></a></li></ul></div><!--/--></div></dialog><!--astro:end--></astro-island> <link href="/pagefind/pagefind-ui.css" rel="stylesheet"> </div> </div> </nav> </header> <main id="main-content" class="main-content main-content--wide" data-astro-cid-ju4pidww>  <div class="blog-post-container" data-astro-cid-veycvx62> <article class="blog-post" data-pagefind-body data-astro-cid-veycvx62> <a href="/reading-list" class="back-link back-link--top" data-astro-prefetch data-astro-cid-veycvx62>← 返回订阅列表</a> <header class="article-header" data-astro-cid-veycvx62> <h1 data-astro-cid-veycvx62>Temporary credentials travel with requests</h1> <div class="reading-meta" data-astro-cid-veycvx62> <a href="https://xeiaso.net/" target="_blank" rel="noopener noreferrer" data-astro-cid-veycvx62="true" class="chip chip--sm chip--interactive source-tag"> xeiaso.net </a> <span class="separator" data-astro-cid-veycvx62>·</span> <time data-astro-cid-veycvx62>2026年12月1日</time> </div> </header> <!-- 使用清洗后的安全 HTML 内容 --> <div class="article-content app-prose" lang="zh-CN" data-astro-cid-veycvx62><p>Securing your API keys is an annoying affair. We're all guilty of making one big
+        credential and then reusing it across different agents and services because it's
+        just <em>convenient</em>. Hell, I'm guilty of this even though I have enough SRE
+        experience to know that doing so is a bad idea. What if it was easy to just make
+        temporary credentials that you can use from anywhere and rest easy knowing that
+        they will expire at some point?</p>
+        <p>This is why we've developed
+        <a href="https://www.tigrisdata.com/docs/iam/temporary-credentials/" target="_blank" rel="noopener noreferrer">Temporary Credentials</a>.
+        They're like the wristband at a music festival. Our STS endpoint checks your
+        admission ticket (an access key) at the door, gives your agent the wristband,
+        and then it's off to do whatever it wants and can get back into its bucket
+        easily with just the wristband. The catch is that the wristband never stops
+        being tied to your ticket. Every time your agent flashes it, Tigris checks your
+        ticket too, so if you cancel the ticket, every wristband it got you is dead.</p>
+        <h2>Why temporary credentials?</h2>
+        <p>If it's not easy to do things the "right way", people won't do it. They just
+        won't. You can do all the user education you want, but if the UX sucks nobody
+        will take the time to implement it.</p>
+        <p>Tigris temporary credentials let you just get an access key with a single API
+        call:</p>
+        <h3>Tigris CLI</h3>
+        <pre><code><span>tigris credentials temporary my-bucket <span>--name</span> ci-upload <span>--access</span> readwrite <span>--duration</span> 1h
+        </span></code></pre>
+        <p><code>--access</code> grants the read actions, the write actions, or both. Use <code>--actions</code>
+        to list exact actions, or <code>--policy</code> for a policy file. See
+        <a href="https://www.tigrisdata.com/docs/cli/credentials/temporary/" target="_blank" rel="noopener noreferrer"><code>tigris credentials temporary</code></a>.</p>
+        <h3>JavaScript</h3>
+        <pre><code><span><span>import</span> <span>{</span> createTemporaryCredentials <span>}</span> <span>from</span> <span>"@tigrisdata/iam"</span><span>;</span>
+        </span><span>
+        </span><span><span>const</span> <span>{</span> data<span>:</span> creds<span>,</span> error <span>}</span> <span>=</span> <span>await</span> <span>createTemporaryCredentials</span><span>(</span><span>"ci-upload"</span><span>,</span> <span>{</span>
+        </span><span>  bucket<span>:</span> <span>"my-bucket"</span><span>,</span>
+        </span><span>  access<span>:</span> <span>"readwrite"</span><span>,</span> <span>// "read", "write", or "readwrite"</span>
+        </span><span>  durationSeconds<span>:</span> <span>3600</span><span>,</span>
+        </span><span><span>}</span><span>)</span><span>;</span>
+        </span><span><span>if</span> <span>(</span>error<span>)</span> <span>throw</span> error<span>;</span>
+        </span></code></pre>
+        <p><a href="https://www.npmjs.com/package/@tigrisdata/iam" target="_blank" rel="noopener noreferrer"><code>@tigrisdata/iam</code></a> signs the
+        request with the access key in <code>TIGRIS_STORAGE_ACCESS_KEY_ID</code> and
+        <code>TIGRIS_STORAGE_SECRET_ACCESS_KEY</code>. It returns <code>accessKeyId</code>, <code>secretAccessKey</code>,
+        <code>sessionToken</code>, and <code>expiration</code>.</p>
+        <p>Already have the AWS SDKs wired up everywhere? Those work too, and I'll get to
+        them <a href="https://xeiaso.net/blog/2026/temp-creds/#creating-temporary-credentials" target="_blank" rel="noopener noreferrer">further down</a>.</p>
+        <p>This means that your agent can operate on a bucket fork and then you can be sure
+        that agent never gets access to anything but that fork.</p>
+        <p>We think that this will let you have better granular workload identity and
+        reduce the splash damage from credential reuse.</p>
+        <h2>Pass-by-value credentials</h2>
+        <p>In programming we have two paradigms for how data propagates through the system:
+        pass by reference and pass by value. Traditionally this means the difference
+        between getting a pointer to a value in memory as a function argument and
+        copying all of the data as a function argument.</p>
+        <p>This is similar to what you do with an API key lookup in the database. You check
+        if the API key is valid and what user it references.</p>
+        <p>Most of the time this works well enough. I'd be willing to bet that a lot of you
+        have implemented things like this already. Tigris does it in a global
+        active-active setup where any region can be authoritative for any access key,
+        user, bucket, object, or other primitive. When you create an access key, its
+        record gets stored and replicated, and the key works in every region right away.</p>
+        <p>That's totally fine when keys are things humans make by hand every so often. It
+        gets silly at machine speed. If every agent run gets its own bucket fork and its
+        own credential, every one of those credentials is another record that has to be
+        stored, replicated to every region, looked up, and cleaned up after the run.
+        That's a lot of bookkeeping for a key that might only live for 15 minutes.</p>
+        <p>So temporary credentials go the other way: they're passed by value. Minting one
+        stores nothing, so there's nothing to replicate and nothing to clean up, and the
+        credential works in every region the moment you get it. The record that would
+        have gone in the database travels with each request instead, sealed inside the
+        session token.</p>
+        <p>There's one thing the token doesn't replace, though: the key that issued it.
+        Every request made with a temporary credential is also checked as if that access
+        key made it. This is load-bearing. It's why a temporary credential can never do
+        more than its issuer, and it's how you can kill a whole batch of them by
+        disabling one key.</p>
+        <h2>The meaty innards of a temporary credential</h2>
+        <p>At first glance, what I just said probably sounds a bit insane to you. "What,
+        you just include the database record with the request? How in the seven hells is
+        that secure at all?? Isn't this just a gentrified JWT?" Yeah, it's similar to a
+        JWT, but it's fundamentally misuse resistant in ways that
+        <a href="https://paragonie.com/blog/2017/03/jwt-json-web-tokens-is-bad-standard-that-everyone-should-avoid" target="_blank" rel="noopener noreferrer">JWTs simply are not</a>.</p>
+        <p>The trick is that the database record is encrypted by Tigris when you create it,
+        returned as a session token, and then that session token is validated against
+        your temporary credentials before any API calls can happen.</p>
+        <p>Here's what an example temporary credential keypair looks like:</p>
+        <pre><code><span>$ t3 credentials temporary xe-models --name ci-upload --access readwrite --duration 1h --export --for aws
+        </span><span>export AWS_ACCESS_KEY_ID='tsid_...'
+        </span><span>export AWS_SECRET_ACCESS_KEY='tssec_...'
+        </span><span>export AWS_SESSION_TOKEN='tsts1....'
+        </span><span>export AWS_ENDPOINT_URL_S3='https://t3.storage.dev'
+        </span><span>export AWS_ENDPOINT_URL_IAM='https://iam.storageapi.dev'
+        </span><span>export AWS_REGION='auto'
+        </span></code></pre>
+        <p>The access key ID and secret access key are used
+        <a href="https://www.tigrisdata.com/blog/sigv4/" target="_blank" rel="noopener noreferrer">mostly the same way they are in SigV4 auth normally</a>,
+        so we'll just skip over that. The secret access key is derived from the session
+        token with a key that only Tigris holds, so seeing the session token doesn't
+        give you the secret.</p>
+        <p>Now for the really interesting part: the session token. When you mint one
+        yourself, you'll see a long, very high entropy string (we've cut it short here)
+        that you are undoubtedly going to put through a base64 decoder and <code>xxd</code> only to
+        get random data back. That's because the session token is actually a sealed
+        record, or an encrypted value that gets decrypted by the platform as part of the
+        process of using it. If the decryption fails, the request fails, and forging
+        access to things you shouldn't have access to is impossible unless all of
+        cryptography is broken (in which case we hope Tigris is not high on the list of
+        targets).</p>
+        <h2>The data in the session token</h2>
+        <p>Under the covers, the session token holds the data that would normally go in a
+        FoundationDB record, including but not limited to:</p>
+        <ul>
+        <li>The access key ID that minted the credential and what kind of access key it
+        was. Every request is also checked as if that key made it, so if you disable
+        or delete that key, every temporary credential it minted stops working too.</li>
+        <li>The bucket name and the actions from the IAM policy that was passed to the STS
+        <code>GetFederationToken</code> call. This is used so the platform can finely limit
+        access to just the actions you want the temporary credential to take at mint
+        time.</li>
+        <li>The name, issue, and expiry time of the credential. The first two are used for
+        audit logging, and the expiration time is used to make sure that every
+        temporary credential is self-deleting.</li>
+        </ul>
+        <p>Then you submit the session token with your S3 requests and if all goes well
+        your credential works! If not then your data is secure, even from yourself!</p>
+        <h2>Creating temporary credentials</h2>
+        <p>In order to create one, you poke our new STS endpoint at
+        <code>https://sts.storage.dev</code> and issue a
+        <a href="https://docs.aws.amazon.com/STS/latest/APIReference/API_GetFederationToken.html" target="_blank" rel="noopener noreferrer"><code>GetFederationToken</code></a>
+        call with an IAM policy that names one bucket and the actions you want. Every
+        AWS SDK can do this with only the endpoint changed. With the AWS CLI, you can
+        set <code>AWS_ENDPOINT_URL_STS=https://sts.storage.dev</code> instead of passing
+        <code>--endpoint-url</code>:</p>
+        <h3>AWS CLI</h3>
+        <pre><code><span>aws sts get-federation-token <span>\</span>
+        </span><span>  --endpoint-url https://sts.storage.dev <span>\</span>
+        </span><span>  <span>--region</span> auto <span>\</span>
+        </span><span>  <span>--name</span> ci-upload <span>\</span>
+        </span><span>  --duration-seconds <span>3600</span> <span>\</span>
+        </span><span>  <span>--policy</span> <span>'{
+        </span></span><span><span>    "Version": "2012-10-17",
+        </span></span><span><span>    "Statement": [
+        </span></span><span><span>      {
+        </span></span><span><span>        "Effect": "Allow",
+        </span></span><span><span>        "Action": ["s3:GetObject", "s3:PutObject", "s3:ListBucket"],
+        </span></span><span><span>        "Resource": ["arn:aws:s3:::my-bucket", "arn:aws:s3:::my-bucket/*"]
+        </span></span><span><span>      }
+        </span></span><span><span>    ]
+        </span></span><span><span>  }'</span>
+        </span></code></pre>
+        <h3>JavaScript</h3>
+        <pre><code><span><span>import</span> <span><span>{</span> <span>GetFederationTokenCommand</span><span>,</span> <span>STSClient</span> <span>}</span></span> <span>from</span> <span>"@aws-sdk/client-sts"</span><span>;</span>
+        </span><span>
+        </span><span><span>const</span> policy <span>=</span> <span>{</span>
+        </span><span>  <span>Version</span><span>:</span> <span>"2012-10-17"</span><span>,</span>
+        </span><span>  <span>Statement</span><span>:</span> <span>[</span>
+        </span><span>    <span>{</span>
+        </span><span>      <span>Effect</span><span>:</span> <span>"Allow"</span><span>,</span>
+        </span><span>      <span>Action</span><span>:</span> <span>[</span><span>"s3:GetObject"</span><span>,</span> <span>"s3:PutObject"</span><span>,</span> <span>"s3:ListBucket"</span><span>]</span><span>,</span>
+        </span><span>      <span>Resource</span><span>:</span> <span>[</span><span>"arn:aws:s3:::my-bucket"</span><span>,</span> <span>"arn:aws:s3:::my-bucket/*"</span><span>]</span><span>,</span>
+        </span><span>    <span>}</span><span>,</span>
+        </span><span>  <span>]</span><span>,</span>
+        </span><span><span>}</span><span>;</span>
+        </span><span>
+        </span><span><span>const</span> sts <span>=</span> <span>new</span> <span>STSClient</span><span>(</span><span>{</span>
+        </span><span>  <span>endpoint</span><span>:</span> <span>"https://sts.storage.dev"</span><span>,</span>
+        </span><span>  <span>region</span><span>:</span> <span>"auto"</span><span>,</span>
+        </span><span><span>}</span><span>)</span><span>;</span>
+        </span><span>
+        </span><span><span>const</span> <span>{</span> <span>Credentials</span><span>:</span> creds <span>}</span> <span>=</span> <span>await</span> sts<span>.</span><span>send</span><span>(</span>
+        </span><span>  <span>new</span> <span>GetFederationTokenCommand</span><span>(</span><span>{</span>
+        </span><span>    <span>Name</span><span>:</span> <span>"ci-upload"</span><span>,</span>
+        </span><span>    <span>DurationSeconds</span><span>:</span> <span>3600</span><span>,</span>
+        </span><span>    <span>Policy</span><span>:</span> <span>JSON</span><span>.</span><span>stringify</span><span>(</span>policy<span>)</span><span>,</span>
+        </span><span>  <span>}</span><span>)</span>
+        </span><span><span>)</span><span>;</span>
+        </span></code></pre>
+        <h3>Python</h3>
+        <pre><code><span><span>import</span> json
+        </span><span>
+        </span><span><span>import</span> boto3
+        </span><span>
+        </span><span>policy <span>=</span> <span>{</span>
+        </span><span>    <span>"Version"</span><span>:</span> <span>"2012-10-17"</span><span>,</span>
+        </span><span>    <span>"Statement"</span><span>:</span> <span>[</span>
+        </span><span>        <span>{</span>
+        </span><span>            <span>"Effect"</span><span>:</span> <span>"Allow"</span><span>,</span>
+        </span><span>            <span>"Action"</span><span>:</span> <span>[</span><span>"s3:GetObject"</span><span>,</span> <span>"s3:PutObject"</span><span>,</span> <span>"s3:ListBucket"</span><span>]</span><span>,</span>
+        </span><span>            <span>"Resource"</span><span>:</span> <span>[</span><span>"arn:aws:s3:::my-bucket"</span><span>,</span> <span>"arn:aws:s3:::my-bucket/*"</span><span>]</span><span>,</span>
+        </span><span>        <span>}</span>
+        </span><span>    <span>]</span><span>,</span>
+        </span><span><span>}</span>
+        </span><span>
+        </span><span>sts <span>=</span> boto3<span>.</span>client<span>(</span><span>"sts"</span><span>,</span> endpoint_url<span>=</span><span>"https://sts.storage.dev"</span><span>,</span> region_name<span>=</span><span>"auto"</span><span>)</span>
+        </span><span>creds <span>=</span> sts<span>.</span>get_federation_token<span>(</span>
+        </span><span>    Name<span>=</span><span>"ci-upload"</span><span>,</span>
+        </span><span>    DurationSeconds<span>=</span><span>3600</span><span>,</span>
+        </span><span>    Policy<span>=</span>json<span>.</span>dumps<span>(</span>policy<span>)</span><span>,</span>
+        </span><span><span>)</span><span>[</span><span>"Credentials"</span><span>]</span>
+        </span></code></pre>
+        <h3>Go</h3>
+        <pre><code><span><span>import</span> <span>(</span>
+        </span><span>	<span>"log"</span>
+        </span><span>
+        </span><span>	<span>"github.com/aws/aws-sdk-go-v2/aws"</span>
+        </span><span>	<span>"github.com/aws/aws-sdk-go-v2/config"</span>
+        </span><span>	<span>"github.com/aws/aws-sdk-go-v2/service/sts"</span>
+        </span><span><span>)</span>
+        </span><span>
+        </span><span><span>const</span> policy <span>=</span> <span>`{
+        </span></span><span><span>  "Version": "2012-10-17",
+        </span></span><span><span>  "Statement": [
+        </span></span><span><span>    {
+        </span></span><span><span>      "Effect": "Allow",
+        </span></span><span><span>      "Action": ["s3:GetObject", "s3:PutObject", "s3:ListBucket"],
+        </span></span><span><span>      "Resource": ["arn:aws:s3:::my-bucket", "arn:aws:s3:::my-bucket/*"]
+        </span></span><span><span>    }
+        </span></span><span><span>  ]
+        </span></span><span><span>}`</span>
+        </span><span>
+        </span><span>cfg<span>,</span> err <span>:=</span> config<span>.</span><span>LoadDefaultConfig</span><span>(</span>ctx<span>)</span>
+        </span><span><span>if</span> err <span>!=</span> <span>nil</span> <span>{</span>
+        </span><span>	log<span>.</span><span>Fatal</span><span>(</span>err<span>)</span>
+        </span><span><span>}</span>
+        </span><span>
+        </span><span>stsClient <span>:=</span> sts<span>.</span><span>NewFromConfig</span><span>(</span>cfg<span>,</span> <span>func</span><span>(</span>o <span>*</span>sts<span>.</span>Options<span>)</span> <span>{</span>
+        </span><span>	o<span>.</span>BaseEndpoint <span>=</span> aws<span>.</span><span>String</span><span>(</span><span>"https://sts.storage.dev"</span><span>)</span>
+        </span><span>	o<span>.</span>Region <span>=</span> <span>"auto"</span>
+        </span><span><span>}</span><span>)</span>
+        </span><span>
+        </span><span>out<span>,</span> err <span>:=</span> stsClient<span>.</span><span>GetFederationToken</span><span>(</span>ctx<span>,</span> <span>&amp;</span>sts<span>.</span>GetFederationTokenInput<span>{</span>
+        </span><span>	Name<span>:</span>            aws<span>.</span><span>String</span><span>(</span><span>"ci-upload"</span><span>)</span><span>,</span>
+        </span><span>	DurationSeconds<span>:</span> aws<span>.</span><span>Int32</span><span>(</span><span>3600</span><span>)</span><span>,</span>
+        </span><span>	Policy<span>:</span>          aws<span>.</span><span>String</span><span>(</span>policy<span>)</span><span>,</span>
+        </span><span><span>}</span><span>)</span>
+        </span><span><span>if</span> err <span>!=</span> <span>nil</span> <span>{</span>
+        </span><span>	log<span>.</span><span>Fatal</span><span>(</span>err<span>)</span>
+        </span><span><span>}</span>
+        </span><span>creds <span>:=</span> out<span>.</span>Credentials
+        </span></code></pre>
+        <p>What you get back is an access key ID, a secret access key, and a session token.
+        Use them like any other credential, just with the session token set next to the
+        other two. The
+        <a href="https://www.tigrisdata.com/docs/iam/temporary-credentials/" target="_blank" rel="noopener noreferrer">docs</a> have examples
+        of using them with each SDK.</p>
+        <p>Here's a couple infrastructure prompt ideas on how you can use this:</p>
+        <ul>
+        <li>Mint a new credential on a bucket fork per agent call, then delete the bucket
+        fork at the end of the run and the credentials are useless.</li>
+        <li>Make your internal secret management service mint access keys for your
+        services on demand and rotate them out as they expire.</li>
+        <li>Run your agents with their route to Tigris detoured through a service that
+        handles the dynamic key rotation parts for you.</li>
+        </ul>
+        <p>Personally I think the coolest application for this is having credentials
+        constantly rolling so that your services never have persistent Tigris
+        credentials, but they have to constantly request new ones. It's a lot like SSH
+        certificates if you've ever dealt with those.</p>
+        <h2>The price of stateless</h2>
+        <p>In my experience, this works pretty great. Your credentials automatically
+        self-terminate, and when one leaks anyway, the blast radius is one bucket for
+        however long that credential has left to live.</p>
+        <p>The main tradeoff you make here is that temporary credentials can't be
+        arbitrarily revoked, like with
+        <a href="https://www.tigrisdata.com/blog/presigned-urls-security-vuln/" target="_blank" rel="noopener noreferrer">presigned URLs</a>.
+        Once you mint them, they are valid until they expire or the access key that
+        minted them is disabled or deleted. In the worst possible scenario, you disable
+        or delete the access key that minted all your credentials. That kills the leaked
+        ones, but it also kills every other credential that key ever minted.</p>
+        <p>None of this is instant, either. It takes about 10 minutes to reach every
+        credential the key minted. I'd reach for disabling the key over deleting it,
+        because you can turn a disabled key back on once the fire is out. If you only
+        take some permissions away from the issuing key, its credentials lose that
+        access within 30 minutes.</p>
+        <p>We think about this as an explicit tradeoff between latency, simplicity, and
+        security. If you want to use this in your stack, please ask a security expert
+        (or your AI agent with a skill that acts like one) to talk you through the
+        advantages and disadvantages of this for your use case.</p>
+        <p>In practice credentials being locked down to a single bucket for a set expiry
+        time isn't that bad of an issue, but again this depends on the paranoia level of
+        your use case.</p>
+        <p>Then there's the fine print:</p>
+        <ul>
+        <li>A temporary credential works on exactly one bucket. You can't scope it to an
+        object prefix such as <code>my-bucket/uploads/*</code>.</li>
+        <li>It lasts from 15 minutes to 36 hours. <code>GetFederationToken</code> defaults to 12
+        hours, and the Tigris CLI defaults to 1 hour.</li>
+        <li>Tigris accepts it for up to 5 minutes after it expires, to allow for clock
+        differences between you and us. Don't treat the expiry time as an exact
+        cutoff.</li>
+        <li>It can't list or create buckets, call the IAM API, or mint more temporary
+        credentials.</li>
+        </ul>
+        <p>The policy you mint a temporary credential with can grant these IAM actions:</p>
+        <table><thead><tr><th>Read actions</th><th>Write actions</th></tr></thead><tbody><tr><td><code>s3:GetObject</code></td><td><code>s3:PutObject</code></td></tr><tr><td><code>s3:GetObjectVersion</code></td><td><code>s3:DeleteObject</code></td></tr><tr><td><code>s3:GetObjectTagging</code></td><td><code>s3:DeleteObjectVersion</code></td></tr><tr><td><code>s3:GetObjectVersionTagging</code></td><td><code>s3:PutObjectTagging</code></td></tr><tr><td><code>s3:GetObjectAttributes</code></td><td><code>s3:DeleteObjectTagging</code></td></tr><tr><td><code>s3:ListBucket</code></td><td><code>s3:PutObjectVersionTagging</code></td></tr><tr><td><code>s3:ListBucketVersions</code></td><td><code>s3:DeleteObjectVersionTagging</code></td></tr><tr><td><code>s3:GetBucketLocation</code></td><td><code>s3:AbortMultipartUpload</code></td></tr><tr><td><code>s3:GetBucketVersioning</code></td><td><code>s3:ListMultipartUploadParts</code></td></tr><tr><td><code>s3:ListBucketMultipartUploads</code></td><td></td></tr></tbody></table>
+        <p>These are actions, not individual S3 API calls, and one action can cover several
+        calls. <code>s3:PutObject</code>, for example, covers copies and the whole multipart upload
+        flow: creating the upload, uploading parts, and completing it.</p>
+        <p>In practice, this matches about 99% of the most common API calls. If you need to
+        do something outside this list, please reach out to us so we can learn more
+        about your use case!</p>
+        <h2>Let us know how it works for you!</h2>
+        <p>Temporary credentials are our first step towards making Tigris authentication
+        work for you instead of having to work around it for your needs. We really hope
+        that you enjoy them and would love to hear what you build!</p>
+        <p>We're going to continue working on making Tigris better for everyone. Check out
+        <a href="https://community.tigrisdata.com/" target="_blank" rel="noopener noreferrer">our Discord community</a> to talk with other
+        users and share in your victories. We'll cheer along with you!</p>
+        <p>Stay safe all! Happy holidays and happy new year!</p>
+        <p><strong>Hand your agents a wristband, not the main keypair</strong></p>
+        <p>Mint short-lived, bucket-scoped credentials with one API call. They work in every region the moment you make them and expire on their own.</p>
+        <p><a href="https://www.tigrisdata.com/docs/iam/temporary-credentials/" target="_blank" rel="noopener noreferrer">Read the temporary credentials docs</a></p></div> <footer class="article-footer" data-astro-cid-veycvx62> <div class="action-row" data-astro-cid-veycvx62> <a href="https://www.tigrisdata.com/blog/temp-creds/" target="_blank" rel="noopener noreferrer" class="read-original-btn" data-astro-cid-veycvx62>
+阅读原文
+</a> </div> <div class="back-to-list" data-astro-cid-veycvx62> <a href="/reading-list" class="back-link" data-astro-prefetch data-astro-cid-veycvx62>← 返回订阅列表</a> </div> </footer> </article> </div>  </main> <footer class="site-footer" aria-label="Site footer" data-astro-cid-jo6i4kqk> <div class="footer-content" data-astro-cid-jo6i4kqk> <p class="footer-text footer-text--strong" data-astro-cid-jo6i4kqk>
+&copy; 2026 雅俗共赏 </p> <p class="footer-text" data-astro-cid-jo6i4kqk>记录技术、阅读与开源更新</p> <p class="footer-text footer-text--secondary" data-astro-cid-jo6i4kqk>
+Built with  <a href="https://astro.build/" target="_blank" rel="noopener noreferrer" class="footer-link" data-astro-cid-jo6i4kqk>
+Astro
+</a> </p> </div> </footer> <button id="back-to-top" class="back-to-top" type="button" aria-label="回到顶部" hidden data-astro-cid-vy5be4ad> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-vy5be4ad> <path d="M18 15l-6-6-6 6" data-astro-cid-vy5be4ad></path> </svg> </button><script type="module" src="/_astro/BackToTop.astro_astro_type_script_index_0_lang.BauWKPlN.js"></script> </body> </html>
