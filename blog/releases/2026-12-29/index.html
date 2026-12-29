@@ -1,0 +1,596 @@
+<!DOCTYPE html><html lang="zh-CN" data-astro-cid-ju4pidww> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="generator" content="Astro v7.5.3"><!-- Core SEO --><meta name="description" content="2026-12-29 GitHub Releases 日报：trycua/cua、thaw-app/Thaw、yetone/alma-releases 等85个项目更新 | 修复评分逻辑，确保对所有提交进行评分，保留已完成结果并报告失败命令"><meta name="keywords" content="releases, daily, automation, cua, Thaw, alma-releases, brew, husi"><meta name="author" content="Release Bot"><meta name="robots" content="index, follow"><meta name="googlebot" content="index, follow"><!-- Canonical URL --><link rel="canonical" href="https://blog.yuyins.com/blog/releases/2026-12-29/"><!-- Content Security Policy --><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' fonts.googleapis.com; script-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self'; font-src 'self' data: fonts.gstatic.com;"><!-- Theme & Mobile --><meta name="theme-color" content="#fafaf9"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="雅俗共赏"><!-- Language & Regional --><meta http-equiv="Content-Language" content="zh-CN"><link rel="alternate" hreflang="zh-CN" href="https://blog.yuyins.com/blog/releases/2026-12-29/"><!-- Open Graph / Facebook --><meta property="og:type" content="article"><meta property="og:url" content="https://blog.yuyins.com/blog/releases/2026-12-29/"><meta property="og:title" content="GitHub Releases 日报 - 2026-12-29"><meta property="og:description" content="2026-12-29 GitHub Releases 日报：trycua/cua、thaw-app/Thaw、yetone/alma-releases 等85个项目更新 | 修复评分逻辑，确保对所有提交进行评分，保留已完成结果并报告失败命令"><meta property="og:image" content="https://blog.yuyins.com/images/covers/cover-2026-12-29.webp"><meta property="og:image:alt" content="2026-12-29 GitHub Releases 日报：trycua/cua、thaw-app/Thaw、yetone/alma-releases 等85个项目更新 | 修复评分逻辑，确保对所有提交进行评分，保留已完成结果并报告失败命令"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="雅俗共赏"><meta property="article:section" content="开源追踪"><meta property="article:published_time" content="2026-12-29T08:00:00.000Z"><meta property="article:tag" content="releases"><meta property="article:tag" content="daily"><meta property="article:tag" content="automation"><meta property="article:tag" content="cua"><meta property="article:tag" content="Thaw"><meta property="article:tag" content="alma-releases"><meta property="article:tag" content="brew"><meta property="article:tag" content="husi"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://blog.yuyins.com/blog/releases/2026-12-29/"><meta property="twitter:title" content="GitHub Releases 日报 - 2026-12-29"><meta property="twitter:description" content="2026-12-29 GitHub Releases 日报：trycua/cua、thaw-app/Thaw、yetone/alma-releases 等85个项目更新 | 修复评分逻辑，确保对所有提交进行评分，保留已完成结果并报告失败命令"><meta property="twitter:image" content="https://blog.yuyins.com/images/covers/cover-2026-12-29.webp"><title>GitHub Releases 日报 - 2026-12-29</title><!-- JSON-LD Structured Data --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"GitHub Releases 日报 - 2026-12-29","description":"2026-12-29 GitHub Releases 日报：trycua/cua、thaw-app/Thaw、yetone/alma-releases 等85个项目更新 | 修复评分逻辑，确保对所有提交进行评分，保留已完成结果并报告失败命令","image":"https://blog.yuyins.com/images/covers/cover-2026-12-29.webp","datePublished":"2026-12-29T08:00:00.000Z","dateModified":"2026-12-29T08:00:00.000Z","author":{"@type":"Person","name":"Release Bot"},"publisher":{"@type":"Organization","name":"雅俗共赏","logo":{"@type":"ImageObject","url":"https://blog.yuyins.com/favicon.svg"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://blog.yuyins.com/"},{"@type":"ListItem","position":2,"name":"开源追踪","item":"https://blog.yuyins.com/category/开源追踪/"},{"@type":"ListItem","position":3,"name":"GitHub Releases 日报 - 2026-12-29","item":"https://blog.yuyins.com/blog/releases/2026-12-29/"}]}]}</script><link rel="stylesheet" href="/_astro/_.CFS_Sqcq.css"><link rel="stylesheet" href="/_astro/Layout.DxRWNWlX.css"><style>.tag[data-astro-cid-uyrowsqe]{overflow-wrap:anywhere;background:color-mix(in srgb, var(--muted) 30%, transparent);min-width:0;max-width:100%;color:var(--muted-foreground);border-radius:.375rem;align-items:center;gap:.25rem;padding:.125rem .5rem;font-size:.8125rem;line-height:1.5;text-decoration:none;display:inline-flex}.tag--interactive[data-astro-cid-uyrowsqe]{transition:background-color .2s,color .2s}.tag--interactive[data-astro-cid-uyrowsqe]:hover{background:color-mix(in srgb, var(--muted) 55%, transparent);color:var(--foreground)}.tag--active[data-astro-cid-uyrowsqe]{background:color-mix(in srgb, var(--accent) 14%, var(--background-subtle,var(--background)));color:color-mix(in srgb, var(--accent-hover) 78%, var(--foreground));font-weight:600}.tag[data-astro-cid-uyrowsqe]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.tags-list[data-astro-cid-whmdizda]{flex-wrap:wrap;gap:.5rem;display:flex}
+</style></head> <body data-astro-cid-ju4pidww> <a id="skip-to-content" href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent focus:text-background" data-astro-cid-ju4pidww>Skip to content</a> <header class="header" data-astro-cid-a4waretw> <nav class="header-nav" aria-label="Main navigation" data-astro-cid-a4waretw> <a href="/" class="header-logo" data-astro-cid-a4waretw> 雅俗共赏 </a> <div class="header-links" data-astro-cid-a4waretw> <ul class="nav-list" data-astro-cid-a4waretw> <li data-astro-cid-a4waretw> <a href="/" class="nav-link nav-link--active" aria-current="page" data-astro-prefetch="true" data-astro-cid-a4waretw> 文章 </a> </li><li data-astro-cid-a4waretw> <a href="/category/" class="nav-link" data-astro-prefetch="true" data-astro-cid-a4waretw> 分类 </a> </li><li data-astro-cid-a4waretw> <a href="/podcasts/" class="nav-link" data-astro-prefetch="true" data-astro-cid-a4waretw> 播客 </a> </li><li data-astro-cid-a4waretw> <a href="/about/" class="nav-link" data-astro-prefetch="true" data-astro-cid-a4waretw> 关于 </a> </li> </ul> <div class="header-actions" data-astro-cid-a4waretw> <button class="search-toggle" type="button" aria-label="打开搜索" title="搜索 (⌘K 或 /)" data-astro-cid-cohi4oov> <svg class="search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" data-astro-cid-cohi4oov> <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-cohi4oov></circle> <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-cohi4oov></path> </svg> <kbd class="search-toggle-kbd" aria-hidden="true" data-astro-cid-cohi4oov>⌘K</kbd> </button> <noscript> <style>
+    .search-toggle {
+      display: none !important;
+    }
+  </style> </noscript> <dialog id="search-dialog" class="search-dialog" aria-label="站内搜索" data-astro-cid-cohi4oov> <div class="search-dialog-card" data-astro-cid-cohi4oov> <div class="search-input-row" data-astro-cid-cohi4oov> <svg class="search-bar-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-cohi4oov> <circle cx="11" cy="11" r="8" data-astro-cid-cohi4oov></circle> <path d="m21 21-4.3-4.3" data-astro-cid-cohi4oov></path> </svg> <div id="pagefind-ui" class="search-pagefind-slot" data-astro-cid-cohi4oov></div> <div class="search-controls" data-astro-cid-cohi4oov> <kbd class="search-kbd" data-astro-cid-cohi4oov>ESC</kbd> <button class="search-dialog-close" type="button" aria-label="关闭搜索" data-astro-cid-cohi4oov> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" data-astro-cid-cohi4oov> <path d="M18 6 6 18" data-astro-cid-cohi4oov></path> <path d="m6 6 12 12" data-astro-cid-cohi4oov></path> </svg> </button> </div> </div> <div id="search-suggestions" class="search-suggestions" data-astro-cid-cohi4oov> <p class="search-suggestions-title" data-astro-cid-cohi4oov>快捷跳转</p> <ul class="search-suggestions-list" data-astro-cid-cohi4oov> <li data-astro-cid-cohi4oov> <a class="search-suggestion-item" href="/" data-astro-cid-cohi4oov> <span class="search-suggestion-title" data-astro-cid-cohi4oov>首页文章</span> <span class="search-suggestion-meta" data-astro-cid-cohi4oov>列表</span> </a> </li><li data-astro-cid-cohi4oov> <a class="search-suggestion-item" href="/category/" data-astro-cid-cohi4oov> <span class="search-suggestion-title" data-astro-cid-cohi4oov>全部分类</span> <span class="search-suggestion-meta" data-astro-cid-cohi4oov>导航</span> </a> </li><li data-astro-cid-cohi4oov> <a class="search-suggestion-item" href="/releases/repos/" data-astro-cid-cohi4oov> <span class="search-suggestion-title" data-astro-cid-cohi4oov>近期发版仓库</span> <span class="search-suggestion-meta" data-astro-cid-cohi4oov>监控</span> </a> </li><li data-astro-cid-cohi4oov> <a class="search-suggestion-item" href="/podcasts/" data-astro-cid-cohi4oov> <span class="search-suggestion-title" data-astro-cid-cohi4oov>播客周更日历</span> <span class="search-suggestion-meta" data-astro-cid-cohi4oov>归档</span> </a> </li><li data-astro-cid-cohi4oov> <a class="search-suggestion-item" href="/about/" data-astro-cid-cohi4oov> <span class="search-suggestion-title" data-astro-cid-cohi4oov>关于与音乐</span> <span class="search-suggestion-meta" data-astro-cid-cohi4oov>页面</span> </a> </li> </ul>  <p class="search-suggestions-title search-suggestions-title--spaced" data-astro-cid-cohi4oov>
+推荐阅读
+</p> <ul class="search-suggestions-list" data-astro-cid-cohi4oov> <li data-astro-cid-cohi4oov> <a class="search-suggestion-item" href="/blog/releases/2026-12-29/" data-astro-cid-cohi4oov> <span class="search-suggestion-title" data-astro-cid-cohi4oov>GitHub Releases 日报 - 2026-12-29</span> <span class="search-suggestion-meta" data-astro-cid-cohi4oov>开源追踪</span> </a> </li><li data-astro-cid-cohi4oov> <a class="search-suggestion-item" href="/blog/ide-updates/2026-12-29/" data-astro-cid-cohi4oov> <span class="search-suggestion-title" data-astro-cid-cohi4oov>IDE / SDK 更新 - 2026-12-29</span> <span class="search-suggestion-meta" data-astro-cid-cohi4oov>IDE 更新</span> </a> </li><li data-astro-cid-cohi4oov> <a class="search-suggestion-item" href="/blog/releases/2026-12-28/" data-astro-cid-cohi4oov> <span class="search-suggestion-title" data-astro-cid-cohi4oov>GitHub Releases 日报 - 2026-12-28</span> <span class="search-suggestion-meta" data-astro-cid-cohi4oov>开源追踪</span> </a> </li><li data-astro-cid-cohi4oov> <a class="search-suggestion-item" href="/blog/releases/2026-12-27/" data-astro-cid-cohi4oov> <span class="search-suggestion-title" data-astro-cid-cohi4oov>GitHub Releases 日报 - 2026-12-27</span> <span class="search-suggestion-meta" data-astro-cid-cohi4oov>开源追踪</span> </a> </li><li data-astro-cid-cohi4oov> <a class="search-suggestion-item" href="/blog/releases/2026-12-26/" data-astro-cid-cohi4oov> <span class="search-suggestion-title" data-astro-cid-cohi4oov>GitHub Releases 日报 - 2026-12-26</span> <span class="search-suggestion-meta" data-astro-cid-cohi4oov>开源追踪</span> </a> </li><li data-astro-cid-cohi4oov> <a class="search-suggestion-item" href="/blog/releases/2026-12-25/" data-astro-cid-cohi4oov> <span class="search-suggestion-title" data-astro-cid-cohi4oov>GitHub Releases 日报 - 2026-12-25</span> <span class="search-suggestion-meta" data-astro-cid-cohi4oov>开源追踪</span> </a> </li> </ul>  </div> </div> </dialog><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.CkCoQj79.js"></script> </div> </div> </nav> </header> <main id="main-content" class="main-content main-content--wide" data-astro-cid-ju4pidww>  <script type="module">document.querySelectorAll("pre:has(code)").forEach(r=>{const a=document.createElement("div");a.className="code-block-wrapper",r.parentNode?.insertBefore(a,r),a.appendChild(r);const e=document.createElement("button");e.className="copy-button",e.setAttribute("aria-label","复制代码"),e.title="复制代码",e.innerHTML=`
+      <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>
+      <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    `;const t=document.createElement("span");t.className="copy-feedback",t.setAttribute("role","status"),t.setAttribute("aria-live","polite"),t.hidden=!0;let i;e.addEventListener("click",async()=>{const s=r.querySelector("code");if(s){t.hidden=!0,e.classList.remove("copy-failed"),e.classList.remove("copied"),e.setAttribute("aria-label","复制代码"),i&&clearTimeout(i);try{const o=s.textContent||"";await navigator.clipboard.writeText(o),e.classList.add("copied"),e.setAttribute("aria-label","已复制"),i=setTimeout(()=>{e.classList.remove("copied"),e.setAttribute("aria-label","复制代码")},2e3)}catch(o){console.error("Failed to copy:",o),e.classList.add("copy-failed"),e.setAttribute("aria-label","复制失败，重试"),t.textContent="复制失败，请重试或手动选择代码。",t.hidden=!1}}}),a.append(e,t)});</script> <script type="module">var c=()=>{let t=document.getElementById("heading-anchor-live");return t||(t=document.createElement("span"),t.id="heading-anchor-live",t.className="sr-only",t.setAttribute("aria-live","polite"),document.body.appendChild(t)),t};document.querySelectorAll(".article-content h2[id], .article-content h3[id], .article-content h4[id], .article-content h5[id], .article-content h6[id]").forEach(t=>{const i=t.getAttribute("id");if(!i)return;const e=document.createElement("a");e.href=`#${i}`,e.className="heading-anchor",e.setAttribute("aria-label",`链接到 ${t.textContent}`),e.title="复制链接",e.textContent="#";let n;e.addEventListener("click",async r=>{r.preventDefault();const a=window.location.origin+window.location.pathname+`#${i}`;try{await navigator.clipboard.writeText(a),n&&clearTimeout(n),e.classList.add("copied");const o=c();o.textContent="",requestAnimationFrame(()=>{o.textContent="已复制章节链接"}),n=setTimeout(()=>{e.classList.remove("copied")},1500),t.scrollIntoView({behavior:"smooth",block:"start"}),history.pushState(null,"",`#${i}`)}catch(o){console.error("Failed to copy:",o),window.location.hash=i}}),t.style.position="relative",t.insertBefore(e,t.firstChild)});</script> <dialog id="image-lightbox" class="lightbox" aria-label="图片预览" data-astro-cid-okm755yn> <button id="lightbox-close" class="lightbox-close" type="button" aria-label="关闭" data-astro-cid-okm755yn> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-okm755yn> <line x1="18" y1="6" x2="6" y2="18" data-astro-cid-okm755yn></line> <line x1="6" y1="6" x2="18" y2="18" data-astro-cid-okm755yn></line> </svg> </button> <img id="lightbox-image" class="lightbox-image" src="" alt="" data-astro-cid-okm755yn> <p id="lightbox-error" class="lightbox-error" role="status" hidden data-astro-cid-okm755yn>图片预览加载失败，请关闭后重试。</p> </dialog><script type="module">function u(){const t=document.getElementById("image-lightbox"),l=document.getElementById("lightbox-image"),a=document.getElementById("lightbox-error"),r=document.getElementById("lightbox-close");if(!t||!l||!a||!r)return;let d=null;const s=e=>{e.classList.add("image-load-failed"),e.hidden=!0;let n=e.nextElementSibling;n?.classList.contains("content-image-fallback")||(n=document.createElement("span"),n.className="content-image-fallback",n.textContent=`图片暂时无法加载：${e.alt||"未命名图片"}`,e.insertAdjacentElement("afterend",n)),n.removeAttribute("hidden")};document.querySelectorAll(".article-content img").forEach(e=>{if(e.addEventListener("error",()=>s(e)),e.complete&&e.naturalWidth===0){s(e);return}e.classList.add("lightbox-enabled"),e.tabIndex=0,e.setAttribute("role","button"),e.setAttribute("aria-label",`查看图片：${e.alt||"无标题图片"}`),e.style.cursor="zoom-in";const n=()=>{const o=e.getAttribute("src");!o||e.classList.contains("image-load-failed")||!e.complete||e.naturalWidth===0||(d=e,l.src=o,l.alt=e.alt||"",l.hidden=!1,a.hidden=!0,t.hidden=!1,t.showModal())};e.addEventListener("click",n),e.addEventListener("keydown",o=>{(o.key==="Enter"||o.key===" ")&&(o.preventDefault(),n())})});const c=()=>{t.hidden=!0,l.src="",l.hidden=!1,a.hidden=!0,d?.focus(),d=null},i=()=>{t.open&&t.close(),c()};t.addEventListener("close",()=>{t.open||c()}),r.addEventListener("click",i),l.addEventListener("error",()=>{l.hidden=!0,a.hidden=!1}),t.addEventListener("click",e=>{e.target===t&&i()})}u();</script> <div class="blog-post-container" data-astro-cid-tldeq5d5> <article class="blog-post blog-post--digest" data-pagefind-body data-astro-cid-tldeq5d5> <header class="article-header" data-astro-cid-tldeq5d5> <h1 data-astro-cid-tldeq5d5>GitHub Releases 日报 - 2026-12-29</h1> <div class="article-meta-row" data-astro-cid-tldeq5d5> <a href="/category/开源追踪/" class="meta-category" data-astro-cid-tldeq5d5> 开源追踪 </a> <span class="meta-dot" data-astro-cid-tldeq5d5>•</span> <time datetime="2026-12-29T08:00:00.000Z" class="meta-item" data-astro-cid-tldeq5d5> 2026年12月29日 </time> <span class="meta-dot" data-astro-cid-tldeq5d5>•</span> <span class="meta-item" data-astro-cid-tldeq5d5>31 分钟阅读</span> </div> <p class="article-description" data-astro-cid-tldeq5d5>2026-12-29 GitHub Releases 日报：trycua/cua、thaw-app/Thaw、yetone/alma-releases 等85个项目更新 | 修复评分逻辑，确保对所有提交进行评分，保留已完成结果并报告失败命令</p> <div class="article-tags-row" data-astro-cid-tldeq5d5> <div class="tags-list" data-astro-cid-whmdizda> <a href="/blog/tag/releases/" data-astro-prefetch="true" data-astro-cid-whmdizda="true" data-astro-cid-uyrowsqe="true" class="tag tag--interactive"> 
+#releases </a><a href="/blog/tag/daily/" data-astro-prefetch="true" data-astro-cid-whmdizda="true" data-astro-cid-uyrowsqe="true" class="tag tag--interactive"> 
+#daily </a><a href="/blog/tag/automation/" data-astro-prefetch="true" data-astro-cid-whmdizda="true" data-astro-cid-uyrowsqe="true" class="tag tag--interactive"> 
+#automation </a><a href="/blog/tag/cua/" data-astro-prefetch="true" data-astro-cid-whmdizda="true" data-astro-cid-uyrowsqe="true" class="tag tag--interactive"> 
+#cua </a><a href="/blog/tag/Thaw/" data-astro-prefetch="true" data-astro-cid-whmdizda="true" data-astro-cid-uyrowsqe="true" class="tag tag--interactive"> 
+#Thaw </a><a href="/blog/tag/alma-releases/" data-astro-prefetch="true" data-astro-cid-whmdizda="true" data-astro-cid-uyrowsqe="true" class="tag tag--interactive"> 
+#alma-releases </a><a href="/blog/tag/brew/" data-astro-prefetch="true" data-astro-cid-whmdizda="true" data-astro-cid-uyrowsqe="true" class="tag tag--interactive"> 
+#brew </a><a href="/blog/tag/husi/" data-astro-prefetch="true" data-astro-cid-whmdizda="true" data-astro-cid-uyrowsqe="true" class="tag tag--interactive"> 
+#husi </a> </div> </div> <div class="article-actions-row" data-astro-cid-tldeq5d5> <button type="button" class="article-action-link" data-copy-page-url data-astro-cid-tldeq5d5>
+复制链接
+</button> <span class="meta-dot" aria-hidden="true" data-astro-cid-tldeq5d5>·</span> <a href="/blog/releases/2026-12-29.md" class="article-action-link" data-astro-cid-tldeq5d5>
+查看 Markdown
+</a> <span class="sr-only" aria-live="polite" data-article-action-live data-astro-cid-tldeq5d5></span> </div> </header> <details class="mobile-toc" data-astro-cid-tldeq5d5> <summary class="mobile-toc-summary" data-astro-cid-tldeq5d5>目录（15 节）</summary> <ul class="mobile-toc-list" data-astro-cid-tldeq5d5> <li class="mobile-toc-item mobile-toc-item--depth-3" data-astro-cid-tldeq5d5> <a href="#trycuacua-bench-v0457---cua-spaces-v04633-qwenqwen35-27b" class="mobile-toc-link" data-astro-cid-tldeq5d5> trycua/cua bench-v0.4.57 - cua-spaces-v0.46.33 Qwen/Qwen3.5-27B </a> </li><li class="mobile-toc-item mobile-toc-item--depth-3" data-astro-cid-tldeq5d5> <a href="#thaw-appthaw-punkto-021-qwenqwen4-35b-a3b" class="mobile-toc-link" data-astro-cid-tldeq5d5> thaw-app/Thaw punkto-0.2.1 Qwen/Qwen4-35B-A3B </a> </li><li class="mobile-toc-item mobile-toc-item--depth-3" data-astro-cid-tldeq5d5> <a href="#yetonealma-releases-v043173---v043193-qwenqwen4-35b-a3b" class="mobile-toc-link" data-astro-cid-tldeq5d5> yetone/alma-releases v0.4.3173 - v0.4.3193 Qwen/Qwen4-35B-A3B </a> </li><li class="mobile-toc-item mobile-toc-item--depth-3" data-astro-cid-tldeq5d5> <a href="#homebrewbrew-7024-qwenqwen4-35b-a3b" class="mobile-toc-link" data-astro-cid-tldeq5d5> Homebrew/brew 7.0.24 Qwen/Qwen4-35B-A3B </a> </li><li class="mobile-toc-item mobile-toc-item--depth-3" data-astro-cid-tldeq5d5> <a href="#xchacha20-poly1305husi-v250-qwenqwen4-35b-a3b" class="mobile-toc-link" data-astro-cid-tldeq5d5> xchacha20-poly1305/husi v2.5.0 Qwen/Qwen4-35B-A3B </a> </li><li class="mobile-toc-item mobile-toc-item--depth-3" data-astro-cid-tldeq5d5> <a href="#yafoopushme-client-v500-qwenqwen4-35b-a3b" class="mobile-toc-link" data-astro-cid-tldeq5d5> yafoo/pushme-client v5.0.0 Qwen/Qwen4-35B-A3B </a> </li><li class="mobile-toc-item mobile-toc-item--depth-3" data-astro-cid-tldeq5d5> <a href="#tashfeenahmedfreellmapi-v01690---v01691-qwenqwen4-35b-a3b" class="mobile-toc-link" data-astro-cid-tldeq5d5> tashfeenahmed/freellmapi v0.16.90 - v0.16.91 Qwen/Qwen4-35B-A3B </a> </li><li class="mobile-toc-item mobile-toc-item--depth-3" data-astro-cid-tldeq5d5> <a href="#anomalycoopencode-v270-qwenqwen4-35b-a3b" class="mobile-toc-link" data-astro-cid-tldeq5d5> anomalyco/opencode v2.7.0 Qwen/Qwen4-35B-A3B </a> </li><li class="mobile-toc-item mobile-toc-item--depth-3" data-astro-cid-tldeq5d5> <a href="#microsoftpowertoys-v01033622-qwenqwen4-35b-a3b" class="mobile-toc-link" data-astro-cid-tldeq5d5> microsoft/PowerToys v0.103.3622 Qwen/Qwen4-35B-A3B </a> </li><li class="mobile-toc-item mobile-toc-item--depth-3" data-astro-cid-tldeq5d5> <a href="#bowenliang123dsh-context-v01013-qwenqwen4-35b-a3b" class="mobile-toc-link" data-astro-cid-tldeq5d5> bowenliang123/dsh-context v0.101.3 Qwen/Qwen4-35B-A3B </a> </li><li class="mobile-toc-item mobile-toc-item--depth-3" data-astro-cid-tldeq5d5> <a href="#openclawopenclaw-v20261135---v20261223-qwenqwen4-35b-a3b" class="mobile-toc-link" data-astro-cid-tldeq5d5> openclaw/openclaw v2026.11.35 - v2026.12.23 Qwen/Qwen4-35B-A3B </a> </li><li class="mobile-toc-item mobile-toc-item--depth-3" data-astro-cid-tldeq5d5> <a href="#google-antigravityantigravity-cli-165-qwenqwen4-35b-a3b" class="mobile-toc-link" data-astro-cid-tldeq5d5> google-antigravity/antigravity-cli 1.6.5 Qwen/Qwen4-35B-A3B </a> </li><li class="mobile-toc-item mobile-toc-item--depth-3" data-astro-cid-tldeq5d5> <a href="#jxxghpmoviepilot-lite-v340---v340-qwenqwen4-35b-a3b" class="mobile-toc-link" data-astro-cid-tldeq5d5> jxxghp/MoviePilot lite-v3.4.0 - v3.4.0 Qwen/Qwen4-35B-A3B </a> </li><li class="mobile-toc-item mobile-toc-item--depth-3" data-astro-cid-tldeq5d5> <a href="#nickemanarinscreentogif-2433-qwenqwen4-35b-a3b" class="mobile-toc-link" data-astro-cid-tldeq5d5> NickeManarin/ScreenToGif 2.43.3 Qwen/Qwen4-35B-A3B </a> </li><li class="mobile-toc-item mobile-toc-item--depth-3" data-astro-cid-tldeq5d5> <a href="#achepkeyguard-app-r20261228-qwenqwen4-35b-a3b" class="mobile-toc-link" data-astro-cid-tldeq5d5> AChep/keyguard-app r20261228 Qwen/Qwen4-35B-A3B </a> </li> </ul> </details> <!-- Content --> <div class="article-content app-prose" lang="zh-CN" data-astro-cid-tldeq5d5>  <h3 id="trycuacua-bench-v0457---cua-spaces-v04633-qwenqwen35-27b"><a href="https://github.com/trycua/cua/releases" rel="noopener noreferrer" target="_blank">trycua/cua bench-v0.4.57 - cua-spaces-v0.46.33</a> <sup>Qwen/Qwen3.5-27B</sup></h3>
+<p><strong>新内容</strong></p>
+<ul>
+<li>发布 cua SDK 0.36.13 版本资产</li>
+<li>macOS 发行版包含公证的命令行归档和安装包，安装脚本提供稳定别名文件名</li>
+<li>发布 cua-spacesd 0.27.11 版本资源</li>
+<li>发布 cua SDK 0.36.11 版本资源包</li>
+<li>Lume 发布包含经过公证的 macOS 命令行归档和安装包，以及用于安装脚本的稳定别名文件名</li>
+<li>在 Cua Spaces 中捆绑 Cua Driver 0.88.0</li>
+<li>发布 cua-spacesd 0.27.9 版本资产</li>
+<li>发布 cua SDK 0.36.9 版本资源</li>
+<li>提供经过公证的 macOS 命令行归档和安装包，以及安装脚本的稳定别名文件名</li>
+<li>cua-spacesd 0.27.5 版本发布，包含发布资产更新</li>
+<li>Lume 发布包含经公证的 macOS 命令行归档和安装包，安装脚本提供稳定别名文件名</li>
+<li>cua-spacesd 发布 v0.27.2 版本更新</li>
+<li>cua-spacesd v0.27.1 版本发布，提供发布资产更新</li>
+<li>cua-relay 新增设备配对请求查找与审批功能，支持从任意已注册设备操作</li>
+<li>发布 cua-spacesd 0.26.0 版本资源</li>
+<li>新增 macOS 已公证命令行归档和安装包</li>
+<li>安装脚本提供稳定的别名文件名</li>
+<li>cua SDK 发布 v0.36.8 版本</li>
+</ul>
+<p><strong>安全修复</strong></p>
+<ul>
+<li>拒绝格式错误的推送令牌</li>
+<li>防止密钥泄露至运行日志</li>
+<li>保护客户机密钥安全并固定镜像下载源</li>
+<li>加固 Keyvault、认证、主机配置及仓库缓存恢复机制</li>
+<li>加固站点分组、用量解绑、云端链接及混沌工具</li>
+<li>加固桌面端退出登录、更新、Keyvault 和 Teleport 流程</li>
+<li>加固 CI 运行器池、PCM 音频边界及提供商凭据存储</li>
+<li>修复重定向时携带账户凭据的安全问题</li>
+<li>修复 SSH 密码不写入磁盘的问题</li>
+</ul>
+<p><strong>问题修复</strong></p>
+<ul>
+<li>失败时保持文件、输出和访问日志完整</li>
+<li>代理更改 Space 时保留所有网络块并按地址判断退出</li>
+<li>分离剧集、表单字段和预热模板</li>
+<li>增强快照复制、云主机防护和池交接</li>
+<li>修复 Mac 应用和 Swift SDK 中的崩溃、流丢失及隐藏故障</li>
+<li>跨变更和崩溃保持访客网络规则、批量通道、镜像和线程日志正确</li>
+<li>增强查看器和代理设置以抵御不良对等点和配置</li>
+<li>将推送批准绑定到列出的文件，仅导入选定的密钥并保持代理权限</li>
+<li>防止在自有云中丢失或误报机器</li>
+<li>修复评分逻辑，确保对所有提交进行评分，保留已完成结果并报告失败命令</li>
+<li>修复 cua-bench-rl/cua-s1/cua-vmm 中 episode、表单字段和热启动模板隔离问题</li>
+<li>修复 cua-daemon 已删除 Space 状态未终止及 provider 网络规则未强制执行的问题</li>
+<li>修复 cua-spaces 代理变更 Space 时网络块丢失及退出判断错误</li>
+<li>加固快照副本、云主机守卫和连接池交接逻辑</li>
+<li>修复客户机网络规则、批量通道、镜像和线程日志在异常崩溃时的正确性</li>
+<li>修复密钥、连接池、会话和持久化 Space 在竞争与重建场景下的稳定性</li>
+<li>统一站点分组（teleport 与 Keyvault），修正混沌终止目标检查</li>
+<li>修复 volume/cli/spacesd 失败时文件、输出和访问日志不完整的问题</li>
+<li>更新 cua-bench-workflows 注册表引用版本</li>
+<li>修复 notch 键盘释放问题</li>
+<li>移除已删除 Spaces 的残留图片</li>
+<li>修复高风险操作回答被截断的问题</li>
+<li>增强 Azure Batch 运行稳定性</li>
+<li>修复代理滚动问题</li>
+<li>修复会话处理问题</li>
+<li>修复 WinArena 评分问题</li>
+<li>修复已删除 Space 仍开放端口或共享实时 / 权限数据的问题</li>
+<li>限制子 Space 镜像与资源预算，隔离私有浏览器数据（cua-daemon/cua-teleport）</li>
+<li>限制节点持有、发送和重试的数据量（cua-mesh/cua-viewer/cua-media-transport）</li>
+<li>修复 SDK 工作区数据丢失问题，加固 TypeScript 和 Swift SDK</li>
+<li>确保提示、暂停、构建和交付严格按请求执行（cua-spaces/cli）</li>
+<li>防止跨账户数据泄露，避免用户输入内容丢失</li>
+<li>保持进程输入、音频轨道和云主机安装稳定可靠</li>
+<li>macOS 版 Cua Spaces 内置 cua 0.36.10</li>
+<li>修复虚假评分、已删除运行记录及挂起代理的问题</li>
+<li>修复文档 MCP 服务以提供加固版本，保持爬取的代码完整并捕获死链</li>
+<li>修复 SSH 选项中的客户机名称问题，保持挂起磁盘完整</li>
+<li>修复运行中 VM 的磁盘保留问题，拒绝纯 HTTP 下载并停止误报通过</li>
+<li>修复资源泄漏、Spaces 丢失及登录会话失效问题</li>
+<li>保障集群主机、卷和本地端口转发的安全与可用性</li>
+<li>将交付选项传递至 Space，工具调用不再堆积于单一栈帧，输入编号仅一次</li>
+<li>保持实时 VM 状态、树地址和端口连接的安全稳定</li>
+<li>修复虚假评分问题</li>
+<li>确保虚拟机干净停止并验证客户机下载</li>
+<li>将命令 Future 构建在堆上而非调度器栈帧中</li>
+<li>确保 Agent 运行的每条消息完整送达，支持奇数日期文件服务</li>
+<li>保持共享、告警和列表在响应延迟或失败时的准确性</li>
+<li>保持已保存文件、设备密钥、注销状态及长列表完整</li>
+<li>立即释放已结束传送上传，避免阻塞团队名称的 Space 列表</li>
+<li>结束过期共享与访问，限制对等节点和代理可持有的资源</li>
+<li>使 Rust 和 Swift 渲染器在五种情况下跟随终端</li>
+<li>加固代理运行、设置、聊天列表及推送投递</li>
+<li>加固媒体传输、客户端及查看器</li>
+<li>加固 cua-volume、cua-teleport 和 cua-byoc 以防数据丢失、泄漏和孤儿进程</li>
+<li>停止两个在繁忙 Linux 运行器上偶发失败的测试</li>
+<li>加固沙箱生命周期、状态文件、地址及传送</li>
+<li>强制代理权限并在退出时保留遥测</li>
+<li>拒绝无限期 Space 生命周期，通过 Keyvault 传递传送选项</li>
+<li>确保主机、会话和进程输入在故障期间正常工作</li>
+<li>将沙箱命令移出单一巨大栈帧，结束端口测试竞态</li>
+<li>限制等待时间、磁盘使用和日志，并转义 ID</li>
+<li>保持共享文件、持有输入及 doctor 清理安全</li>
+<li>加固 cua-spaces-cli 和 cua-logging 以防数据丢失、泄漏和挂起</li>
+<li>修复使用 cp 复制文件的问题</li>
+<li>修复启动虚拟机及挂起命名虚拟机的问题</li>
+<li>加固命令引用、沙箱隔离及 S1 训练 / 评估边界</li>
+<li>接受 cua-driver 0.88 版本</li>
+<li>修复 cua-spacesd 和 cua-spaces 中停止端口释放及单帧账户切换问题</li>
+<li>修复守护进程和桌面端的内存泄漏、挂起及源间隙问题</li>
+<li>增强 microVM 初始化、转录渲染器及 spacesd doctor 的健壮性</li>
+<li>修复注册表下载绑定问题，确保在指定命名的虚拟机上执行操作</li>
+<li>修复在设置锁定下更改注册表配置的问题</li>
+<li>cua-relay：限制邮箱池字节上限并释放废弃请求</li>
+<li>cua-relay：强制执行响应策略，为每个账户分配独立加入份额</li>
+<li>cua-relay：分享链接登录限定在 relay 源站和单一浏览器中</li>
+<li>cua-spacesd：保持进行中上传的私密性并锁定卷绑定注册表</li>
+<li>cua-spacesd：服务文件设为私有、序列化服务变更并检查 HTTPS 健康状态</li>
+<li>cua-spacesd：修复非 ASCII 名称用户无法访问私人和团队分享的问题</li>
+<li>保持设置、存储查找和离线安装的一致性</li>
+<li>限制 HTTP 连接数量并分块读取守护进程日志</li>
+<li>修复从标准输入读取密码的问题</li>
+<li>修复拒绝无效 create/run 参数的问题</li>
+<li>修复限制面向 guest 的连接问题</li>
+<li>隔离 WinArena 运行环境，修正不可行任务评分并验证下载</li>
+</ul>
+<h3 id="thaw-appthaw-punkto-021-qwenqwen4-35b-a3b"><a href="https://github.com/thaw-app/Thaw/releases/tag/punkto-0.2.1" rel="noopener noreferrer" target="_blank">thaw-app/Thaw punkto-0.2.1</a> <sup>Qwen/Qwen4-35B-A3B</sup></h3>
+<p><strong>新内容</strong></p>
+<ul>
+<li>设置新增 Liquid Glass 开关，关闭时面板、侧边栏、Punkto Bar 及访问指南变为实色</li>
+<li>降低 Dock 徽标检查频率以减少 CPU 占用</li>
+</ul>
+<p><strong>问题修复</strong></p>
+<ul>
+<li>修复无法隐藏所选应用时 Punkto Bar 无法正常打开应用的回归问题</li>
+<li>修复启用排序引擎后显示隐藏项目时菜单栏布局未刷新的问题</li>
+<li>修复启用排序引擎后拖拽菜单栏项后立即退出 Punkto 导致错误保存顺序的问题</li>
+</ul>
+<h3 id="yetonealma-releases-v043173---v043193-qwenqwen4-35b-a3b"><a href="https://github.com/yetone/alma-releases/releases" rel="noopener noreferrer" target="_blank">yetone/alma-releases v0.4.3173 - v0.4.3193</a> <sup>Qwen/Qwen4-35B-A3B</sup></h3>
+<p><strong>新内容</strong></p>
+<ul>
+<li>Codex（ACP）：调用 Codex 时可不留下会话记录，设置→聊天→高级中有两个开关，默认关闭</li>
+<li>对话由 Alma 自行保存，上下文照常延续；需 codex-acp 2.17.0 或更高版本</li>
+<li>智能体发来的文件和视频在离开对话或切换应用后继续下载，通知栏显示进度</li>
+<li>断线后从断开处续传而非重新开始，已下载的文件可直接打开</li>
+<li>远程访问登录现在会自动续期，配对码和已配对手机不变</li>
+<li>登录过期时手机直接说明原因，不再误报为网络问题</li>
+<li>出门前若检测到即将断连，会提前提醒并在设置中持续显示</li>
+<li>桌面端：问号现在从第二个问题开始出现</li>
+<li>图表支持一键全屏打开，文本在任意缩放级别保持清晰</li>
+<li>按 F5 可重新运行被中断的回复，从已完成步骤继续执行</li>
+<li>终端标签页新增键盘快捷键：新建、关闭、上一个、下一个</li>
+<li>手机上可查看并回答 Bot 提问，问题显示在输入框上方，支持选择或自定义回答</li>
+<li>离开对话或断线后已填写的回答内容不会丢失</li>
+<li>长问题在卡片内滚动显示，提交按钮始终可达</li>
+<li>编程 Agent 的提问同样以新方式展示</li>
+<li>为 Alma 自身聊天新增默认权限模式</li>
+<li>新增默认权限模式：可在设置中选择「每次确认」「自动模式」或「完全授权」，所有对话统一遵循；单独修改过的对话保持自身设置</li>
+<li>需要电脑端 Alma 版本不低于 0.4.3188</li>
+<li>为 Alma 每个聊天添加独立权限模式</li>
+<li>支持删除负责人在电脑和手机上打开的会话</li>
+<li>将「剩余配额」和「用量」移至设置页顶部</li>
+<li>每个聊天可单独设置权限模式：每次确认、自动模式或完全授权</li>
+<li>统筹面板子对话支持长按删除</li>
+<li>设置页顶部新增剩余额度和使用量两行</li>
+<li>计划任务新增运行位置选择：每次新建聊天、所有运行共用一个聊天或选择特定聊天</li>
+<li>为 alma-server 添加浏览器功能</li>
+<li>浏览器测试现可在真实 Chrome 浏览器上运行</li>
+<li>更新面向 Android 11.17 的网站</li>
+<li>Routine 运行现在会列在其对应对话下</li>
+<li>可从 Routine 的运行向其对话发送后续回复</li>
+<li>定时任务运行的对话出现在会话列表中，挂在目标会话下级，处理完可手动归档</li>
+<li>长按回复可通过「发到…」将内容发回目标会话</li>
+<li>需要电脑端 Alma 版本 ≥ 0.4.3184</li>
+<li>可选择任意应用打开工作区，</li>
+<li>Cursor 已以其新 macOS 名称 Grok Build 被识别</li>
+<li>新增侧边栏窗口配额选择功能，Antigravity 使用 Gemini 自身配额</li>
+<li>Go 服务器现在在每次推送时自动进行构建、审查和测试</li>
+<li>为 Alma Chat 和 Herdr Chat 新增 AI 智能分类分组</li>
+<li>共享服务器通过 RPC 绑定强制进行 Alma 账户身份验证</li>
+<li>Alma Chat 新增「智能分类」视图，Herdr Chat 新增「智能分类」分组，调用已配置的工具模型自动归类</li>
+<li>支持增量自动归类、一键重新分类、手动调整分类（重聚类时锁定保留）及分类重命名与删除</li>
+<li>分类状态与结果在桌面端、iOS 和 Android 间实时同步</li>
+<li>重新设计桌面端、iOS 和 Android 的设置页面，布局更整洁、界面更清爽</li>
+<li>优化服务器性能：聊天仅加载一次而非两次</li>
+<li>未更改的设置不再被服务器重复读取</li>
+<li>JSON 字符串改为单次遍历处理，无需额外复制</li>
+</ul>
+<p><strong>Breaking Changes</strong></p>
+<ul>
+<li>前两项功能需要电脑端 Alma 版本不低于 0.4.3187</li>
+<li>电脑端 Alma 需升级至 0.4.3184 或更新版本才能使用追问功能</li>
+</ul>
+<p><strong>问题修复</strong></p>
+<ul>
+<li>iOS 和 Android：智能体发来的文件离开聊天后继续下载，断线后从断开处续传</li>
+<li>续期失败时主窗口显示提示条，可一键重新登录并发送一次通知</li>
+<li>配合 iOS/Android 更新，手机端会明确提示电脑登录已过期</li>
+<li>修复 iPhone Duo 折叠状态下点击当前标签后对话无法打开的问题</li>
+<li>修复大量图表等待绘制时桌面应用冻结的问题</li>
+<li>正在编辑的图表现在显示最新版本而非过时版本</li>
+<li>修复每个模型在回合被切断前静默四分钟的问题</li>
+<li>SVG 文件现在以文件形式发送到聊天，无法绘制的图像不再导致附加失败</li>
+<li>设置搜索中找到的快捷方式会自动滚动并高亮显示</li>
+<li>终端 Powerline 箭头现在使用主题颜色填充单元格</li>
+<li>修复无空格流程图（如 A—>B）链接丢失的问题</li>
+<li>修复 Agy 提问显示，改为带可选项的卡片形式</li>
+<li>修复</li>
+<li>已完成聊天在 GTD 列表中更易查找：收件箱默认展开，关闭分区显示未读角标，编辑已完成聊天会回到收件箱</li>
+<li>修复来自其他计算机的聊天可能被意外删除或标签页被重命名的问题</li>
+<li>修复重新生成的回复始终显示</li>
+<li>修复工具代理仅对启动它的运行时响应</li>
+<li>修复 /continue 命令仅打开当前用户的对话</li>
+<li>修复 Linux 上 OpenCode 终端会话无法正确识别当前文件夹和可用模型的问题，并支持从登录 shell 停止服务器</li>
+<li>修复机器人在其房间停止后仍可能启动的问题</li>
+<li>ACP 代理轮次现在记录所有请求的使用情况，而不仅仅是最后一个</li>
+<li>修复关联提供程序密钥可能导致用户从 Codex 退出的问题</li>
+<li>修复频道回答中 Alma 将自身 Markdown 链接作为原始文本学习的问题</li>
+<li>修复 SSH 项目代理环境处理：变量通过 stdin 传递，日志仅显示变量名，Windows 上进程树随代理结束</li>
+<li>修复因重启中断的后台任务现在以失败而非已完成状态结束</li>
+<li>修复数据库写入事务立即获取写锁，重建旧数据库时保留提供程序列</li>
+<li>修复聊天删除时同步删除相关消息和运行记录（保持外键启用）</li>
+<li>修复设置页面在繁体中文、越南语、土耳其语和俄语中回退到英语的问题</li>
+<li>修复共享服务器的 CI 部署</li>
+<li>修复 hc-machine 视频和大文件的流式传输与上传</li>
+<li>超过 8 MB 的文件现支持 HTTP Range 请求和正确 MIME 类型</li>
+<li>修复侧边栏媒体预览及面向机器的上传功能</li>
+<li>修复 Bash 批准规则对重定向、引号和选项的解析方式</li>
+<li>修复被拒绝的智能体账户未以通俗语言解释原因的问题</li>
+<li>修复点击设置行文字无法切换开关的问题</li>
+<li>修复桌面端长 diff 中换行文本与下一行重叠的问题</li>
+</ul>
+<h3 id="homebrewbrew-7024-qwenqwen4-35b-a3b"><a href="https://github.com/Homebrew/brew/releases/tag/7.0.24" rel="noopener noreferrer" target="_blank">Homebrew/brew 7.0.24</a> <sup>Qwen/Qwen4-35B-A3B</sup></h3>
+<p><strong>新内容</strong></p>
+<ul>
+<li>为 tap 的 bottle 发布和验证 attestation（签名证明）</li>
+<li>bundle env 新增导出 HOMEBREW_INSIDE_BUNDLE 环境变量</li>
+<li>延迟加载 cask 和 API，加速 Ruby 命令启动</li>
+<li>加速 PR 及 merge queue 检查流程</li>
+<li>formula 支持使用原生 Swift 构建系统</li>
+<li>减少依赖开销并延迟队列导入</li>
+<li>使用 bottle flags 支持 ARM Linux 源码构建</li>
+<li>显式排序子命令输出</li>
+<li>cleaner 新增清理缓存 gems 功能</li>
+<li>service 支持在重启后运行 interval 服务</li>
+<li>加速 <code>brew uses --include-build</code> 命令</li>
+</ul>
+<p><strong>问题修复</strong></p>
+<ul>
+<li>修复 cleanup 后 bottle 验证失效的问题</li>
+</ul>
+<h3 id="xchacha20-poly1305husi-v250-qwenqwen4-35b-a3b"><a href="https://github.com/xchacha20-poly1305/husi/releases/tag/v2.5.0" rel="noopener noreferrer" target="_blank">xchacha20-poly1305/husi v2.5.0</a> <sup>Qwen/Qwen4-35B-A3B</sup></h3>
+<p><strong>新内容</strong></p>
+<ul>
+<li>Mieru：新增核心实现的 provider</li>
+<li>Mieru：支持纯 protobuf 格式的 mieru:// URL</li>
+<li>ShadowQUIC：新增 FEC（前向纠错）支持</li>
+<li>ShadowQUIC：新增核心实现的 provider</li>
+<li>新增 NetBird 支持</li>
+<li>升级 ComposePreference 至 3.0，改进偏好设置界面</li>
+</ul>
+<p><strong>安全修复</strong></p>
+<ul>
+<li>UDP 传输未包含在本次发布中，因上游声明存在安全漏洞</li>
+</ul>
+<p><strong>问题修复</strong></p>
+<ul>
+<li>若干修复与改进</li>
+</ul>
+<h3 id="yafoopushme-client-v500-qwenqwen4-35b-a3b"><a href="https://github.com/yafoo/pushme-client/releases/tag/v5.0.0" rel="noopener noreferrer" target="_blank">yafoo/pushme-client v5.0.0</a> <sup>Qwen/Qwen4-35B-A3B</sup></h3>
+<p><strong>新内容</strong></p>
+<ul>
+<li>首个基于 MyGo 原生架构的正式版本，支持跨平台构建</li>
+<li>新增亮暗主题及跟随系统外观切换</li>
+<li>完善无边框窗口、圆角拖动与窗口吸附</li>
+<li>优化消息分组、悬浮按钮动效、数据消息详情和多类图表展示</li>
+<li>支持便签待办与 Markdown 渲染</li>
+<li>新增应用内检查更新与自更新：优先 Gitee，失败后回退 GitHub，校验 SHA-256 后替换并重启</li>
+</ul>
+<p><strong>Breaking Changes</strong></p>
+<ul>
+<li>v4.x 及更早版本不读取新更新清单，需手动下载 v5.0.0</li>
+<li>本次发布无代码签名，用户需自行校验 SHA-256</li>
+</ul>
+<h3 id="tashfeenahmedfreellmapi-v01690---v01691-qwenqwen4-35b-a3b"><a href="https://github.com/tashfeenahmed/freellmapi/releases" rel="noopener noreferrer" target="_blank">tashfeenahmed/freellmapi v0.16.90 - v0.16.91</a> <sup>Qwen/Qwen4-35B-A3B</sup></h3>
+<p><strong>新内容</strong></p>
+<ul>
+<li>新增 Stackbilt img-forge 匿名图像提供商，需在密钥中单独启用</li>
+<li>扩展 ElectronHub 图像支持，新增 Recraft V4.1 Flash 和 HiDream I1 Dev</li>
+<li>新增 NagaAI ToolCall 用于显式单选决策，不执行工具</li>
+<li>目录更新独立交付；高级用户即时获得新路由，免费用户沿用 30 天延迟</li>
+<li>新增 SHA-256 校验和验证指南（Windows/macOS/Linux）</li>
+<li>auto:reliable、auto:balanced 等路由优先使用同名用户配置</li>
+<li>Gemini 支持单轮并行工具调用结果返回</li>
+<li>新增 OVH、Mistral、Agnes 共七个嵌入和图像模型</li>
+<li>移除需要付费卡才能使用的 Aion Labs、Sail、Experiential Labs 推荐</li>
+<li>增强 prompt too long 错误识别能力</li>
+<li>新增 SHA-256 校验和验证指南</li>
+</ul>
+<p><strong>问题修复</strong></p>
+<ul>
+<li>修复 Windows BBR2 网络设置下仪表盘黑屏问题</li>
+<li>启动时自动检测本机连接并写入日志，辅助排查编码工具挂起</li>
+<li>提供商拒绝账户或计划时直接显示原因，不再等待 24 小时</li>
+</ul>
+<h3 id="anomalycoopencode-v270-qwenqwen4-35b-a3b"><a href="https://github.com/anomalyco/opencode/releases/tag/v2.7.0" rel="noopener noreferrer" target="_blank">anomalyco/opencode v2.7.0</a> <sup>Qwen/Qwen4-35B-A3B</sup></h3>
+<p><strong>新内容</strong></p>
+<ul>
+<li>Code Mode 中可通过 fetch (“opencode:///api/…”) 调用 API，需 opencode_api 权限</li>
+<li>Web 抓取移入 Code Mode fetch ()，内置 explore 默认允许 execute</li>
+<li>子代理等待后台任务完成后再报告，persistent: true 保持服务运行</li>
+<li>压缩检查点保留子代理和活跃后台任务</li>
+<li>桌面端 Markdown 表格使用均衡列宽并支持实时重排</li>
+<li>Code Mode shell 命令默认 10 分钟超时，fetch 支持 AbortSignal</li>
+<li>支持连接多个命名 LiteLLM 网关，各自独立登录和模型目录</li>
+<li>会话和工作树工具增加权限检查（edit、external_directory）</li>
+<li>解码会话历史跨步骤缓存加速长会话，SSE 支持 64 MiB 事件</li>
+<li>新增 MiniMax effort 变体，GPT-6.1+ 应用 500k 输入上限，刷新模型目录</li>
+<li>消息对话框新增</li>
+<li>新增 /side 别名替代 /btw，用 /usage 替代旧快捷键 ctrl+u</li>
+<li>新增 Claude Agent 引导认证流程和就绪检查</li>
+<li>长提示默认折叠，粘贴超 16 KiB 或 200 行自动转为文本附件</li>
+<li>减少桌面端和 Web 包体积、启动延迟及每帧内存分配</li>
+<li>GPU 崩溃后自动回退 CPU 渲染器并显示恢复通知</li>
+<li>项目切换器扁平化，支持中键关闭草稿和快速隐藏会话</li>
+<li>TLS 切换至 aws-lc-rs，升级内嵌浏览器引擎，新增 Windows 系统拼写检查</li>
+<li>改善无障碍访问、屏幕阅读器标签、终端触摸滚动等</li>
+<li>磁盘和 MCP 技能在外部插件前加载，MCP 技能包含附加客户端服务器</li>
+<li>MCP 事件流新增轮询回退机制</li>
+</ul>
+<p><strong>Breaking Changes</strong></p>
+<ul>
+<li>移除 webfetch 工具，改用 Code Mode fetch；自定义 agent 需允许 execute</li>
+<li>新增 opencode_api 权限控制 opencode:// 请求，plan agent 默认拒绝</li>
+<li>subagent_join、codemode_shell_timeout 等标志已毕业为始终开启</li>
+<li>Git 项目 ID 规范化，混合大小写远程仓库共享同一 ID，数据自动迁移</li>
+<li>opencode api 非 TTY 不再追加尾部换行，自定义 header 覆盖默认值</li>
+</ul>
+<p><strong>问题修复</strong></p>
+<ul>
+<li>Gemini 429 限流重试及流式重复 token 防护</li>
+<li>修复 Anthropic/Bedrock 缓存计数、effort 重置等问题</li>
+<li>改进多提供商错误处理和用量计费</li>
+<li>位置重载后恢复活跃轮次，检测 shell 变更无需重启</li>
+<li>绝对路径权限规则匹配相对文件，自定义命令参数视为纯文本</li>
+<li>自动化随会话跨项目迁移，停止归档会话的缓存预热</li>
+<li>插件未加载时快速失败，CLI 日志脱敏密钥值</li>
+<li>Windows 环境变量大小写覆盖、Darwin Nix 构建修复</li>
+<li>修复页面滚动、数学渲染、@skill-id 提及等问题</li>
+<li>修复忙碌指示器残留、后台子代理摘要、配置保存排队</li>
+<li>修复 ACP 会话处理：MCP 服务器清理、唯一 ID、遗留模式等</li>
+<li>修复 /fork 历史卸载、提及药丸保留、全文搜索超 400 字节</li>
+<li>嵌套子代理活动列表展示优化，侧边栏快捷提示修复</li>
+<li>Web 回复未读标记保持，免费用量限制提示修复</li>
+<li>VoiceWebSocketTransport 时间戳溢出返回解码错误而非抛出异常</li>
+<li>移除实验性 location.scratch 端点</li>
+<li>MCP stdio 协商恢复、OAuth invalid_client 拒绝</li>
+<li>本地插件符号链接重载修复，原生 TUI 插件不再列为 GUI 插件</li>
+</ul>
+<h3 id="microsoftpowertoys-v01033622-qwenqwen4-35b-a3b"><a href="https://github.com/microsoft/PowerToys/releases/tag/v0.103.3622" rel="noopener noreferrer" target="_blank">microsoft/PowerToys v0.103.3622</a> <sup>Qwen/Qwen4-35B-A3B</sup></h3>
+<p><strong>新内容</strong></p>
+<ul>
+<li>PowerDisplay 默认禁用刷新率控制，保留用户显式开启的偏好</li>
+<li>加固 Windows 11 Sandbox CI 超时与空闲清理</li>
+</ul>
+<p><strong>Breaking Changes</strong></p>
+<ul>
+<li>PowerDisplay 对新发现显示器默认禁用刷新率控制，已有配置无显式偏好也会被禁用</li>
+</ul>
+<p><strong>问题修复</strong></p>
+<ul>
+<li>Mouse Without Borders：修复 InputInjector 启动及鼠标移动时的崩溃，回退至 SendInput</li>
+<li>Mouse Without Borders：解决 NTFS junction/symlink 下剪贴板共享和 IPC 失败</li>
+<li>Mouse Without Borders：使用 well-known SID 识别 LocalSystem，修复非英文系统服务启动</li>
+</ul>
+<h3 id="bowenliang123dsh-context-v01013-qwenqwen4-35b-a3b"><a href="https://github.com/bowenliang123/dsh-context/releases/tag/v0.101.3" rel="noopener noreferrer" target="_blank">bowenliang123/dsh-context v0.101.3</a> <sup>Qwen/Qwen4-35B-A3B</sup></h3>
+<p><strong>新内容</strong></p>
+<ul>
+<li>apply_patch 现已纳入文件活动统计，按段解析补丁输入并生成逐段文件记录</li>
+<li>重新点击已激活的事件类型筛选芯片可重置为</li>
+<li>上下文洞察卡片新增跨卡片悬停联动高亮（Tokens 与 Timing 卡片）</li>
+<li>筛选芯片切换即时响应，选中态使用实色填充，消除交叉淡入闪烁</li>
+<li>待处理代码操作上限从 200 提升至 10,000，支持大批量多文件场景</li>
+<li>测试套件并行化：兼容矩阵拆分为独立规格文件并按 LPT 调度执行</li>
+</ul>
+<p><strong>问题修复</strong></p>
+<ul>
+<li>修复嵌套 PTC 文件操作折叠时未传递结果元数据的问题</li>
+<li>修正 Inject 和 Write 芯片选中态文字颜色对比度不足</li>
+<li>指针移入空白区域时正确清除统计悬停高亮及跨卡片联动</li>
+<li>令牌与时序条高度从 8px 缩减至 6px</li>
+<li>中文标签优化：块计数显示改为「{n} 块」</li>
+<li>停止 / 部分完成的补丁在头部或完成行不匹配时安全失败，避免虚报写入</li>
+</ul>
+<h3 id="openclawopenclaw-v20261135---v20261223-qwenqwen4-35b-a3b"><a href="https://github.com/openclaw/openclaw/releases" rel="noopener noreferrer" target="_blank">openclaw/openclaw v2026.11.35 - v2026.12.23</a> <sup>Qwen/Qwen4-35B-A3B</sup></h3>
+<p><strong>新内容</strong></p>
+<ul>
+<li>包含 209 次提交、183 个 PR、69 位贡献者的大型更新</li>
+<li>新增 Claude Opus 和 Sonnet 5.6 模型支持，新配置默认使用 5.6</li>
+<li>Gemini API 密钥会话可在长时间工具调用期间流式传输参数，避免空闲超时</li>
+<li>Kimi Code 扩展稳定版支持 K3.2 Flash</li>
+<li>活跃轮次中添加的图片保持附加状态，分叉保留已提交的压缩</li>
+<li>Abliteration 新增 Arlen-1 和 Large Flash v2 模型</li>
+<li>Kimi Code 默认模型获得完整上下文窗口和思考级别支持</li>
+</ul>
+<p><strong>安全修复</strong></p>
+<ul>
+<li>Docker Desktop for Mac 绑定挂载改用 SQLite 回滚日志替代不安全的 WAL 模式</li>
+</ul>
+<p><strong>问题修复</strong></p>
+<ul>
+<li>修复更新清理在数据库缺少导入历史时保留归档聊天</li>
+<li>修复生成代理共享超时预算，替换模型仅使用剩余时间</li>
+<li>修复插件热重载时等待回复可使用新配置而不中断活跃轮次</li>
+<li>修复托管 Gemini Helium ID 保持完整，OpenAI 持久回复可在限流后恢复</li>
+<li>修复 Vertex AI 凭据或元数据故障后可恢复而无需重启 Gateway</li>
+<li>修复添加 API 密钥后首次 Anthropic 聊天可正常启动</li>
+<li>修复回退可选择兼容运行时且不放宽工作区限制</li>
+<li>修复定时任务可通过配置的代理访问本地模型</li>
+<li>修复更新回滚后托管插件保持可用</li>
+<li>修复 Doctor 可在 Kubernetes fsGroup 共享目录暂存 SQLite 快照</li>
+<li>修复 Gateway 重启复用数据库读取器，子代理可在配置重载后启动</li>
+<li>修复重叠轮次不再关闭彼此的沙箱浏览器</li>
+<li>修复本地 Ollama 拒绝连接时直接尝试回退而非重复连接</li>
+<li>修复长聊天压缩不再耗尽调用栈，定时运行可在慢恢复后继续</li>
+<li>修复 Matrix 账户设置不再二次启动加密导致崩溃</li>
+<li>修复 WhatsApp 重连后保留队列发送并重试未发消息</li>
+<li>其他修复：Claude CLI 用量统计、Codex 指令刷新、转录重试账户保持等</li>
+</ul>
+<h3 id="google-antigravityantigravity-cli-165-qwenqwen4-35b-a3b"><a href="https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.5" rel="noopener noreferrer" target="_blank">google-antigravity/antigravity-cli 1.6.5</a> <sup>Qwen/Qwen4-35B-A3B</sup></h3>
+<p><strong>新内容</strong></p>
+<ul>
+<li>自定义状态栏和终端标题脚本新增 model.quota_bucket 字段，报告最紧配额的剩余比例</li>
+<li>流式输出改进：-p 和 <code>--input-format</code> stream-json 模式下实时发送响应文本，减少小块延迟</li>
+<li>/resume 滚动和筛选性能优化：复用缓存列表，大对话历史响应更快</li>
+<li>/swarm worker 简报、任务和看板帖子支持未引号占位符提及（如 @mention），未匹配时产生警告</li>
+</ul>
+<p><strong>问题修复</strong></p>
+<ul>
+<li>修复 Gemini API 会话在思考签名仅附加到工具调用时丢失前轮思考内容的问题</li>
+<li>修复多 CLI 进程同时启动时 MCP 工具 schema 缓存竞争导致指令丢失和工具强制预加载</li>
+<li>修复本地 MCP 服务器使用 agy-node 但不在 PATH 上时启动失败，现回退至 node</li>
+<li>修复 PreToolUse 钩子拒绝原因为空时显示空白消息，现提示</li>
+<li>修复 OAuth 登录重定向错误打开桌面应用而非停留在确认页</li>
+<li>修复静默登录因邮箱查找超时拒绝有效 OAuth token，现保留已验证 token 继续登录</li>
+<li>修复无邮箱会话跳过配额刷新导致 /usage 卡在加载中</li>
+<li>修复启动时短暂报告</li>
+<li>修复交互登录在 Google Cloud 登录不可用时仍提供该选项导致失败</li>
+<li>修复账户验证 URL 被空格填充导致无法点击复制</li>
+<li>修复配额限制菜单显示过期余额或跨账户残留选项</li>
+<li>修复 Ctrl+K 在详情视图等界面误触发子代理请求审批</li>
+<li>修复 F5 语音快捷键在非输入焦点时启动隐藏录音并锁定键盘</li>
+<li>修复 Esc 在待审批提示中仅拒绝工具而非取消当前轮次</li>
+<li>修复文件编辑审批提示中的 Esc 禁用警告意外消失</li>
+<li>修复 Unix 上！shell 命令通过 /dev/tty 提示时挂起（如 sudo）</li>
+<li>修复 .heic/.heif 图片粘贴拖放无法识别</li>
+<li>修复外部编辑器 (Ctrl+G) 返回时丢失草稿或遗留临时文件</li>
+<li>修复外部编辑器返回 CRLF 行尾插入多余换行</li>
+<li>修复撤销后折叠粘贴占位符的底层文本丢失</li>
+<li>修复斜杠命令将占位符保存到历史记录且长命令召回格式错误</li>
+<li>修复提交后建议弹出菜单未关闭</li>
+<li>修复单行输入框括号粘贴保留嵌入换行</li>
+<li>修复修改键绑定在多个面板中触发意外操作</li>
+<li>修复 /plugin 和 /credentials 面板忽略数字键盘 Enter 和重映射按键</li>
+<li>修复 /clear 和 /new 失败时静默留在旧对话</li>
+<li>修复 /resume 导入失败时无错误提示</li>
+<li>修复取消置顶磁盘文件缺失的对话时报错失败</li>
+</ul>
+<h3 id="jxxghpmoviepilot-lite-v340---v340-qwenqwen4-35b-a3b"><a href="https://github.com/jxxghp/MoviePilot/releases" rel="noopener noreferrer" target="_blank">jxxghp/MoviePilot lite-v3.4.0 - v3.4.0</a> <sup>Qwen/Qwen4-35B-A3B</sup></h3>
+<p><strong>新内容</strong></p>
+<ul>
+<li>新增本地媒体库：从目录建立自有库，支持成员授权分级、浏览搜索播放</li>
+<li>本地媒体库接入订阅与整理，支持分库刷新、增量更新和进度查看</li>
+<li>订阅筛选增强：规则草稿冲突检查、逐档诊断与排除原因展示</li>
+<li>仪表板按服务器切换媒体库视图，缺少封面时显示占位图</li>
+<li>媒体服务器列表回填收藏状态，支持同步删除条目</li>
+<li>助手对话支持跨渠道接续，反馈日志脱敏企微等渠道标识</li>
+<li>插件暴露通知与授权事件，历史记录删除事件携带元数据</li>
+<li>独立定时索引并共享分库扫描进度，降低大库内存占用</li>
+<li>按需读取目录和卡片分块，缓存缺失时复核存储</li>
+<li>支持 PostgreSQL 成员观看记录离线导入、冲突保护及撤回</li>
+<li>归并跨库电影与剧集，按来源复核版本授权和离线进度</li>
+<li>统一存储目录严格列举和受限小文件读取</li>
+<li>升级 moviepilot-rust 至 0.3.21</li>
+<li>升级提示更集中，可在「关于」直接进入升级流程，设置页改善小屏布局</li>
+</ul>
+<p><strong>问题修复</strong></p>
+<ul>
+<li>修正 mTorrent、ColaPT 分类和戏台之上搜索接口，改善多站 RSS 获取</li>
+<li>下载确认和同站跳转保留站点 Cookie，临时目录任务迁出后再保存字幕</li>
+<li>修复绿联列表为空、最近入库乱序及浏览排序异常</li>
+<li>修复飞牛影视混合库分页和原始流播放问题</li>
+<li>工作流恢复后正确识别资源并保留不连续集号</li>
+<li>TMDB 中文标题优先采用正式译名或简体原名</li>
+<li>修正订阅、推荐与规则操作的权限判断</li>
+<li>PostgreSQL 备份拒绝旧版客户端并包含 stderr 摘要</li>
+<li>修复 SMB 流式分块读取串行化与视频直出 MIME 映射</li>
+<li>修复 PostgreSQL 浏览分页整数溢出（64 位纳秒时间排序）</li>
+<li>修复缓存代理空区域规范化、ORM 时间戳延迟等问题</li>
+<li>未声明类型的通知按插件类型匹配投递规则</li>
+<li>改善站点资源下载回退和 PostgreSQL 备份错误提示</li>
+</ul>
+<h3 id="nickemanarinscreentogif-2433-qwenqwen4-35b-a3b"><a href="https://github.com/NickeManarin/ScreenToGif/releases/tag/2.43.3" rel="noopener noreferrer" target="_blank">NickeManarin/ScreenToGif 2.43.3</a> <sup>Qwen/Qwen4-35B-A3B</sup></h3>
+<p><strong>新内容</strong></p>
+<ul>
+<li>帧列表支持鼠标滚轮滚动</li>
+<li>新增选项可隐藏任务栏图标</li>
+<li>自动化任务中使用彩色添加和移除图标</li>
+<li>编辑器面板标题保持为所选语言</li>
+<li>轻量版安装需手动安装 .NET 11 运行时</li>
+</ul>
+<p><strong>问题修复</strong></p>
+<ul>
+<li>修复取消视频导入时的崩溃问题</li>
+<li>修复绘制选区帧时 GDI 资源泄漏</li>
+<li>修复反向显示器排列下 MaximumBounds 计算错误</li>
+<li>修复 -region 参数解析失败时跳过下一个参数的问题</li>
+<li>修复编辑器下拉选项被裁剪的问题</li>
+<li>修复 FFmpeg 9 的 WebP 导出、APNG 导入及 AVIF 导出问题</li>
+<li>修复 Gifski 导出帧延迟错误及 FFmpeg 导出视频颜色错误</li>
+<li>修复勾选 / 取消勾选自动化任务时未保存任务列表</li>
+<li>移除统计信息中误导性的时长单位</li>
+<li>补充西班牙语和葡萄牙语缺失的翻译字符串</li>
+</ul>
+<h3 id="achepkeyguard-app-r20261228-qwenqwen4-35b-a3b"><a href="https://github.com/AChep/keyguard-app/releases/tag/r20261228" rel="noopener noreferrer" target="_blank">AChep/keyguard-app r20261228</a> <sup>Qwen/Qwen4-35B-A3B</sup></h3>
+<p><strong>新内容</strong></p>
+<ul>
+<li>新增点对点账户与保管库功能</li>
+<li>浏览器扩展新增身份自动填充</li>
+<li>支持从移动端临时连接浏览器扩展直接发送凭据和附件，无需关联桌面端</li>
+<li>SSH agent 新增 ECDSA 密钥支持（P-256、P-384、P-521）</li>
+<li>保管库条目支持自定义图标</li>
+<li>Android：保管库锁定时仍可显示自动填充建议</li>
+<li>Android：Aerium 和 LibreCaBLE 加入特权应用列表</li>
+<li>账户恢复流程体验改进</li>
+<li>保管库条目表单支持自动保存 / 恢复草稿、关闭确认及冲突解决</li>
+<li>导入时改进错误信息，可识别受影响的条目</li>
+<li>UI：Ctrl+S 或 Ctrl+Enter 可保存条目；新建保管库界面增加引导动画</li>
+<li>UI：账户类型描述优化，账户视图界面设计改进</li>
+<li>数据：更新翻译及允许请求 passkey 的浏览器列表</li>
+</ul>
+<p><strong>安全修复</strong></p>
+<ul>
+<li>Android：特权应用现通过原始签名证书进行信任验证</li>
+<li>浏览器扩展：内联建议菜单固定尺寸以防止网站暴力攻击</li>
+<li>SSH agent：已禁用 RSA 1024 位密钥生成</li>
+</ul>
+<p><strong>Breaking Changes</strong></p>
+<ul>
+<li>剪贴板自动清除默认值从</li>
+</ul>
+<p><strong>问题修复</strong></p>
+<ul>
+<li>修复 Android 保管库锁定窗口调整大小时崩溃的问题</li>
+<li>修复 Windows CLI 权限错误导致无法使用的问题</li>
+<li>修复转发 SSH agent 未正确签名请求的问题</li>
+<li>修复同名附件下载互相覆盖的问题</li>
+<li>修复 Firefox 中内联建议菜单打开按钮无效的问题</li>
+<li>修复多项 OpenPGP 问题（收件人保留、密钥暴露、分离签名哈希算法等）</li>
+<li>修复 GPG 多项问题（无主密钥导入、过期 / 撤销密钥解密、超大加密请求拒绝等）</li>
+<li>修复 Bitwarden 旧版附件元数据兼容性及 KDBX 同步过期设置保留</li>
+<li>修复保管库 host:port URL 误判、文本字段初始化及备份快照保留等问题</li>
+</ul>
+<p><strong>帮助我们改进</strong></p>
+<p>对今日摘要质量有建议？欢迎反馈！</p>
+<ul>
+<li><a href="https://github.com/houzixiashanxiedaima/AstroBlog/issues/new" rel="noopener noreferrer" target="_blank">反馈摘要质量</a></li>
+<li><a href="https://github.com/houzixiashanxiedaima/AstroBlog/issues/new" rel="noopener noreferrer" target="_blank">评价今日日报</a></li>
+</ul>
+<p>您的反馈将帮助我们优化 AI Prompt, 提升摘要准确性</p>  </div> <!-- Footer navigation --> <footer class="article-footer" data-astro-cid-tldeq5d5> <section class="related-posts" aria-label="相关文章" data-astro-cid-tldeq5d5> <h2 class="related-posts-title" data-astro-cid-tldeq5d5>相关文章</h2> <ul class="related-posts-list" data-astro-cid-tldeq5d5> <li class="related-posts-item" data-astro-cid-tldeq5d5> <a href="/blog/releases/2026-12-28/" class="related-posts-link" data-astro-prefetch data-astro-cid-tldeq5d5> <span class="related-posts-name" data-astro-cid-tldeq5d5>GitHub Releases 日报 - 2026-12-28</span> <span class="related-posts-meta" data-astro-cid-tldeq5d5> 开源追踪   ·  <time datetime="2026-12-28T08:00:00.000Z" data-astro-cid-tldeq5d5> 2026年12月28日 </time>  </span> </a> </li><li class="related-posts-item" data-astro-cid-tldeq5d5> <a href="/blog/releases/2026-12-27/" class="related-posts-link" data-astro-prefetch data-astro-cid-tldeq5d5> <span class="related-posts-name" data-astro-cid-tldeq5d5>GitHub Releases 日报 - 2026-12-27</span> <span class="related-posts-meta" data-astro-cid-tldeq5d5> 开源追踪   ·  <time datetime="2026-12-27T08:00:00.000Z" data-astro-cid-tldeq5d5> 2026年12月27日 </time>  </span> </a> </li><li class="related-posts-item" data-astro-cid-tldeq5d5> <a href="/blog/releases/2026-12-26/" class="related-posts-link" data-astro-prefetch data-astro-cid-tldeq5d5> <span class="related-posts-name" data-astro-cid-tldeq5d5>GitHub Releases 日报 - 2026-12-26</span> <span class="related-posts-meta" data-astro-cid-tldeq5d5> 开源追踪   ·  <time datetime="2026-12-26T08:00:00.000Z" data-astro-cid-tldeq5d5> 2026年12月26日 </time>  </span> </a> </li> </ul> </section> <nav class="post-navigation" aria-label="Article navigation" data-astro-cid-tldeq5d5> <div class="nav-prev" data-astro-cid-tldeq5d5> <a href="/blog/releases/2026-12-28/" class="nav-link" data-astro-prefetch data-astro-cid-tldeq5d5> <span class="nav-label" data-astro-cid-tldeq5d5><span class="arrow-char" data-astro-cid-tldeq5d5>←</span> 上一篇</span> <span class="nav-title" data-astro-cid-tldeq5d5>GitHub Releases 日报 - 2026-12-28</span> </a> </div> <div class="nav-next" data-astro-cid-tldeq5d5>  </div> </nav> <div class="back-to-list" data-astro-cid-tldeq5d5> <a href="/" class="back-link" data-astro-prefetch data-astro-cid-tldeq5d5>← 返回文章列表</a> </div> </footer> </article> <!-- Table of Contents --> <aside class="toc-aside" data-astro-cid-tldeq5d5> <nav class="toc" aria-label="目录导航" data-astro-cid-uudhhg6b> <div class="toc-header-action" data-astro-cid-uudhhg6b> <a href="/" class="toc-action-link" data-astro-prefetch data-astro-cid-uudhhg6b> <span class="toc-action-icon" data-astro-cid-uudhhg6b>←</span> <span class="toc-action-text" data-astro-cid-uudhhg6b>返回列表</span> </a> </div> <ul class="toc-list" data-astro-cid-uudhhg6b> <li class="toc-item toc-item-3" data-slug="trycuacua-bench-v0457---cua-spaces-v04633-qwenqwen35-27b" data-astro-cid-uudhhg6b> <a href="#trycuacua-bench-v0457---cua-spaces-v04633-qwenqwen35-27b" class="toc-link" data-slug="trycuacua-bench-v0457---cua-spaces-v04633-qwenqwen35-27b" data-astro-cid-uudhhg6b> <span class="toc-progress-bar" data-astro-cid-uudhhg6b></span> <span class="toc-text" data-astro-cid-uudhhg6b>trycua/cua bench-v0.4.57 - cua-spaces-v0.46.33 Qwen/Qwen3.5-27B</span> </a> </li><li class="toc-item toc-item-3" data-slug="thaw-appthaw-punkto-021-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <a href="#thaw-appthaw-punkto-021-qwenqwen4-35b-a3b" class="toc-link" data-slug="thaw-appthaw-punkto-021-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <span class="toc-progress-bar" data-astro-cid-uudhhg6b></span> <span class="toc-text" data-astro-cid-uudhhg6b>thaw-app/Thaw punkto-0.2.1 Qwen/Qwen4-35B-A3B</span> </a> </li><li class="toc-item toc-item-3" data-slug="yetonealma-releases-v043173---v043193-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <a href="#yetonealma-releases-v043173---v043193-qwenqwen4-35b-a3b" class="toc-link" data-slug="yetonealma-releases-v043173---v043193-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <span class="toc-progress-bar" data-astro-cid-uudhhg6b></span> <span class="toc-text" data-astro-cid-uudhhg6b>yetone/alma-releases v0.4.3173 - v0.4.3193 Qwen/Qwen4-35B-A3B</span> </a> </li><li class="toc-item toc-item-3" data-slug="homebrewbrew-7024-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <a href="#homebrewbrew-7024-qwenqwen4-35b-a3b" class="toc-link" data-slug="homebrewbrew-7024-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <span class="toc-progress-bar" data-astro-cid-uudhhg6b></span> <span class="toc-text" data-astro-cid-uudhhg6b>Homebrew/brew 7.0.24 Qwen/Qwen4-35B-A3B</span> </a> </li><li class="toc-item toc-item-3" data-slug="xchacha20-poly1305husi-v250-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <a href="#xchacha20-poly1305husi-v250-qwenqwen4-35b-a3b" class="toc-link" data-slug="xchacha20-poly1305husi-v250-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <span class="toc-progress-bar" data-astro-cid-uudhhg6b></span> <span class="toc-text" data-astro-cid-uudhhg6b>xchacha20-poly1305/husi v2.5.0 Qwen/Qwen4-35B-A3B</span> </a> </li><li class="toc-item toc-item-3" data-slug="yafoopushme-client-v500-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <a href="#yafoopushme-client-v500-qwenqwen4-35b-a3b" class="toc-link" data-slug="yafoopushme-client-v500-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <span class="toc-progress-bar" data-astro-cid-uudhhg6b></span> <span class="toc-text" data-astro-cid-uudhhg6b>yafoo/pushme-client v5.0.0 Qwen/Qwen4-35B-A3B</span> </a> </li><li class="toc-item toc-item-3" data-slug="tashfeenahmedfreellmapi-v01690---v01691-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <a href="#tashfeenahmedfreellmapi-v01690---v01691-qwenqwen4-35b-a3b" class="toc-link" data-slug="tashfeenahmedfreellmapi-v01690---v01691-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <span class="toc-progress-bar" data-astro-cid-uudhhg6b></span> <span class="toc-text" data-astro-cid-uudhhg6b>tashfeenahmed/freellmapi v0.16.90 - v0.16.91 Qwen/Qwen4-35B-A3B</span> </a> </li><li class="toc-item toc-item-3" data-slug="anomalycoopencode-v270-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <a href="#anomalycoopencode-v270-qwenqwen4-35b-a3b" class="toc-link" data-slug="anomalycoopencode-v270-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <span class="toc-progress-bar" data-astro-cid-uudhhg6b></span> <span class="toc-text" data-astro-cid-uudhhg6b>anomalyco/opencode v2.7.0 Qwen/Qwen4-35B-A3B</span> </a> </li><li class="toc-item toc-item-3" data-slug="microsoftpowertoys-v01033622-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <a href="#microsoftpowertoys-v01033622-qwenqwen4-35b-a3b" class="toc-link" data-slug="microsoftpowertoys-v01033622-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <span class="toc-progress-bar" data-astro-cid-uudhhg6b></span> <span class="toc-text" data-astro-cid-uudhhg6b>microsoft/PowerToys v0.103.3622 Qwen/Qwen4-35B-A3B</span> </a> </li><li class="toc-item toc-item-3" data-slug="bowenliang123dsh-context-v01013-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <a href="#bowenliang123dsh-context-v01013-qwenqwen4-35b-a3b" class="toc-link" data-slug="bowenliang123dsh-context-v01013-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <span class="toc-progress-bar" data-astro-cid-uudhhg6b></span> <span class="toc-text" data-astro-cid-uudhhg6b>bowenliang123/dsh-context v0.101.3 Qwen/Qwen4-35B-A3B</span> </a> </li><li class="toc-item toc-item-3" data-slug="openclawopenclaw-v20261135---v20261223-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <a href="#openclawopenclaw-v20261135---v20261223-qwenqwen4-35b-a3b" class="toc-link" data-slug="openclawopenclaw-v20261135---v20261223-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <span class="toc-progress-bar" data-astro-cid-uudhhg6b></span> <span class="toc-text" data-astro-cid-uudhhg6b>openclaw/openclaw v2026.11.35 - v2026.12.23 Qwen/Qwen4-35B-A3B</span> </a> </li><li class="toc-item toc-item-3" data-slug="google-antigravityantigravity-cli-165-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <a href="#google-antigravityantigravity-cli-165-qwenqwen4-35b-a3b" class="toc-link" data-slug="google-antigravityantigravity-cli-165-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <span class="toc-progress-bar" data-astro-cid-uudhhg6b></span> <span class="toc-text" data-astro-cid-uudhhg6b>google-antigravity/antigravity-cli 1.6.5 Qwen/Qwen4-35B-A3B</span> </a> </li><li class="toc-item toc-item-3" data-slug="jxxghpmoviepilot-lite-v340---v340-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <a href="#jxxghpmoviepilot-lite-v340---v340-qwenqwen4-35b-a3b" class="toc-link" data-slug="jxxghpmoviepilot-lite-v340---v340-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <span class="toc-progress-bar" data-astro-cid-uudhhg6b></span> <span class="toc-text" data-astro-cid-uudhhg6b>jxxghp/MoviePilot lite-v3.4.0 - v3.4.0 Qwen/Qwen4-35B-A3B</span> </a> </li><li class="toc-item toc-item-3" data-slug="nickemanarinscreentogif-2433-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <a href="#nickemanarinscreentogif-2433-qwenqwen4-35b-a3b" class="toc-link" data-slug="nickemanarinscreentogif-2433-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <span class="toc-progress-bar" data-astro-cid-uudhhg6b></span> <span class="toc-text" data-astro-cid-uudhhg6b>NickeManarin/ScreenToGif 2.43.3 Qwen/Qwen4-35B-A3B</span> </a> </li><li class="toc-item toc-item-3" data-slug="achepkeyguard-app-r20261228-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <a href="#achepkeyguard-app-r20261228-qwenqwen4-35b-a3b" class="toc-link" data-slug="achepkeyguard-app-r20261228-qwenqwen4-35b-a3b" data-astro-cid-uudhhg6b> <span class="toc-progress-bar" data-astro-cid-uudhhg6b></span> <span class="toc-text" data-astro-cid-uudhhg6b>AChep/keyguard-app r20261228 Qwen/Qwen4-35B-A3B</span> </a> </li> </ul> <div class="toc-footer-action" data-astro-cid-uudhhg6b> <button type="button" class="toc-action-link" id="toc-back-to-top" aria-label="返回顶部" data-astro-cid-uudhhg6b> <span class="toc-action-icon" data-astro-cid-uudhhg6b>↑</span> <span class="toc-action-text" data-astro-cid-uudhhg6b>返回顶部</span> </button> </div> </nav><script type="module">var H=r=>Math.min(Math.max(r,0),1);function I(r){const{currentScrollPos:n,sectionTop:s,sectionBottom:c,isLastSection:i,isAtBottom:l,scrollTop:u,viewportHeight:g,documentHeight:k,wasRead:w}=r;if(l)return{state:"read",progress:1,nowRead:!0};const a=w||n>=s,y=a&&(n>=c||i&&l),b=n>=s&&n<c&&!(i&&l);if(y)return{state:"read",progress:1,nowRead:a};if(b){const f=c-s,p=n-s;let m;if(i){const t=k-g-u;m=H(p/Math.min(f,p+t))}else m=H(p/f);return{state:"reading",progress:m,nowRead:a}}return{state:"unread",progress:0,nowRead:a}}function z(){const r=document.querySelector(".toc");if(!r)return;const n=Array.from(document.querySelectorAll(".toc-item")),s=document.querySelectorAll(".article-content h2, .article-content h3, .article-content h4");if(s.length===0)return;let c=[];function i(){c=Array.from(s).map((t,o)=>{const h=t.getBoundingClientRect(),d=window.scrollY,B=h.top+d,S=s[o+1];let e;if(S)e=S.getBoundingClientRect().top+d;else{const T=document.querySelector(".article-content");T?e=T.getBoundingClientRect().bottom+d:e=document.documentElement.scrollHeight}return{id:t.id,element:t,top:B,bottom:e}})}const l=new Set;function u(){const t=window.scrollY,o=window.innerHeight,h=80,d=document.documentElement.scrollHeight,B=t+h,S=t+o>=d-50;n.forEach((e,T)=>{const v=e.getAttribute("data-slug");if(!v)return;const E=c.find(C=>C.id===v);if(!E)return;const L=e.querySelector(".toc-link"),A=e.querySelector(".toc-progress-bar");if(!L||!A)return;const{state:R,progress:P,nowRead:q}=I({currentScrollPos:B,sectionTop:E.top,sectionBottom:E.bottom,isLastSection:T===n.length-1,isAtBottom:S,scrollTop:t,viewportHeight:o,documentHeight:d,wasRead:l.has(v)});q&&l.add(v),e.classList.remove("is-read","is-reading","is-unread"),R==="read"?(e.classList.add("is-read"),e.style.setProperty("--progress","100%")):R==="reading"?(e.classList.add("is-reading"),e.style.setProperty("--progress",`${P*100}%`)):(e.classList.add("is-unread"),e.style.setProperty("--progress","0%"))})}i(),u();let g=!1;const k=()=>{g||(requestAnimationFrame(()=>{u(),g=!1}),g=!0)};let w;const a=()=>{clearTimeout(w),w=setTimeout(()=>{i(),u()},100)};window.addEventListener("scroll",k,{passive:!0}),window.addEventListener("resize",a,{passive:!0});function y(t){const o=t?document.getElementById(t):null;if(!o)return!1;const h=o.getBoundingClientRect().top+window.scrollY-80;return window.scrollTo({top:h,behavior:"smooth"}),history.replaceState(null,"",`#${t}`),!0}const b=t=>{const o=t.target.closest(".toc-link");o&&(t.preventDefault(),y(o.getAttribute("data-slug")))};r.addEventListener("click",b);const f=document.querySelector(".mobile-toc");f?.addEventListener("click",t=>{const o=t.target.closest('a[href^="#"]');o&&y(o.getAttribute("href")?.slice(1)??null)&&(t.preventDefault(),f.open=!1)});const p=document.getElementById("toc-back-to-top"),m=()=>{window.scrollTo({top:0,behavior:"smooth"})};p?.addEventListener("click",m)}z();</script> </aside> </div>  </main> <footer class="site-footer" aria-label="Site footer" data-astro-cid-gfdbtkdc> <div class="footer-content" data-astro-cid-gfdbtkdc> <p class="footer-text footer-text--strong" data-astro-cid-gfdbtkdc>
+&copy; 2026 雅俗共赏 </p> <p class="footer-text" data-astro-cid-gfdbtkdc>记录技术、阅读与开源更新</p> <p class="footer-text footer-text--secondary" data-astro-cid-gfdbtkdc>
+Built with  <a href="https://astro.build/" target="_blank" rel="noopener noreferrer" class="footer-link" data-astro-cid-gfdbtkdc>
+Astro
+</a> </p> </div> </footer> <button id="back-to-top" class="back-to-top" type="button" aria-label="回到顶部" hidden data-astro-cid-y5lcnqho> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-y5lcnqho> <path d="M18 15l-6-6-6 6" data-astro-cid-y5lcnqho></path> </svg> </button><script type="module">function s(){const t=document.getElementById("back-to-top");if(!t)return;const n=300;let o=!1;const e=()=>{t.hidden=window.scrollY<=n,o=!1},i=()=>{o||(requestAnimationFrame(e),o=!0)};t.addEventListener("click",()=>{window.scrollTo({top:0,behavior:"smooth"})}),window.addEventListener("scroll",i,{passive:!0}),e()}s();</script> </body> </html><script type="module">var t=document.querySelector("[data-copy-page-url]"),e=document.querySelector("[data-article-action-live]"),o;t?.addEventListener("click",async()=>{const n=window.location.origin+window.location.pathname;try{await navigator.clipboard.writeText(n),o&&clearTimeout(o),t.textContent="已复制",e&&(e.textContent="已复制文章链接"),o=setTimeout(()=>{t.textContent="复制链接"},2e3)}catch{t.textContent="复制失败",e&&(e.textContent="复制失败，请手动复制地址栏链接"),o=setTimeout(()=>{t.textContent="复制链接"},2e3)}});</script>
